@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta property="og:image" content="assets/icon-512.png"></head><body>
 <title>Reignviewer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 
@@ -1431,13 +1431,19 @@ html[data-theme="dark"] :is(#v-cfas,#v-far){--paper:#08122a;--sheet:#0f1d3d;--in
 .rd-msg:empty{display:none}
 html.rd-open,html.rd-open body{overflow:hidden}
 
+
+/* ---------- brand logo ---------- */
+.rv-logo img{display:block;height:30px;width:auto}
+@media (max-width:760px){.rv-logo img{height:26px}}
+#v-home .hero h1.hero-logo{line-height:0;margin:0}
+#v-home .hero h1.hero-logo img{display:block;height:clamp(64px,11vw,116px);width:auto;max-width:100%}
 </style>
 
 
 <a class="rv-skip" href="#content">Skip to content</a>
 <header class="rv-top" id="shellTop">
   <div class="rv-top-in">
-    <a class="rv-logo" href="#home" data-view="home" aria-label="Reignviewer home"><span class="r">Reign</span><span class="v">viewer</span></a>
+    <a class="rv-logo" href="#home" data-view="home" aria-label="Reignviewer home"><img src="assets/logo.png" alt="Reignviewer" width="874" height="200"></a>
     <nav class="rv-tabs" aria-label="Sections">
       <a href="#home" data-view="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
       <a href="#study" data-view="study"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6"/></svg><span>Review</span></a>
@@ -1455,7 +1461,7 @@ html.rd-open,html.rd-open body{overflow:hidden}
 <div class="view home" id="v-home" hidden>
   <section class="hero">
     <div class="in">
-      <h1><span class="r">Reign</span><span class="v">viewer</span></h1>
+      <h1 class="hero-logo"><img src="assets/logo.png" alt="Reignviewer" width="874" height="200"></h1>
       <p class="lede">Reign over your reviews. Clear lessons, explained answers and guided practice for every accounting course.</p>
       <p class="credit">Reviewer by <b>Reignhold Harry</b></p>
       <div class="cta">
