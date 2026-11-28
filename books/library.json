@@ -1,0 +1,6 @@
+{
+  "books": [
+    {"id":"cfas","title":"Conceptual Framework and Accounting Standards","author":"Reignhold Harry","course":"BATHEOAX","file":"books/cfas.pdf","v":1},
+    {"id":"far","title":"Financial Accounting and Reporting","author":"Reignhold Harry","course":"BAFACR1X","file":"books/far.pdf","v":1}
+  ]
+}
