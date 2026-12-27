@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=4"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=4"><meta property="og:image" content="assets/icon-512.png?v=4"></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=6"><link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=6"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=6"><meta property="og:image" content="assets/icon-512.png?v=6"></head><body>
 <title>Reignviewer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 
@@ -10101,7 +10101,6 @@ window.RVQuiz={
     });
     var tb=document.getElementById('rvToolsBtn');if(tb)tb.classList.toggle('cur',v==='gwa'||v==='sap');
     current=v;document.title=TITLES[v];
-    if(v!=='home')st.set('rv-last',v);
     if(GROUP[v]==='study')st.set('rv-course',v);
     if(GROUP[v]==='activity')st.set('rv-act',v);
     if(v==='home')renderHome();
@@ -10164,9 +10163,9 @@ window.RVQuiz={
     if(all.length){var avg=Math.round(all.reduce(function(s,v){return s+v},0)/all.length);
       $('pg-quiz').innerHTML=avg+'<small>%</small>';$('pg-quiz-bar').style.width=avg+'%';
       $('pg-quiz-n').textContent='Across '+all.length+' topic'+(all.length>1?'s':'')+' in all courses. Passing mark is 75%.';}
-    var last=st.get('rv-last',null);
-    if(last&&NAMES[last]){$('resume').hidden=false;
-      $('resumeText').textContent=last==='quiz'&&Q.inProgress&&Q.inProgress()?'You have a quiz in progress.':'Last opened: '+NAMES[last];
+    var last=st.get('rv-course',null);
+    if(last&&GROUP[last]==='study'&&NAMES[last]){$('resume').hidden=false;
+      $('resumeText').textContent='Last opened: '+NAMES[last];
       $('resumeBtn').setAttribute('href','#'+last);$('resumeBtn').dataset.view=last;}
     var counts=Q.counts(),groups=[['Midterm','Exam · Week 7',[1,2,3,4,5]],['Finals','Exam · Week 13',[6,7,8,9]]];
     $('map').innerHTML=groups.map(function(g){
