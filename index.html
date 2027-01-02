@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=6"><link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=6"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=6"><meta property="og:image" content="assets/icon-512.png?v=6"></head><body>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=6"><link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=6"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=6"><meta property="og:image" content="assets/icon-512.png?v=6"></head><body>
 <title>Reignviewer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 
@@ -12,7 +12,7 @@
 /* Layout: sticky navy app bar (wordmark + section tabs + theme toggle) over four views:
    Home (landing), Reviewer, Quiz, Practice set. On phones the tabs move to a bottom bar. */
 :root{
-  --navy:#13254a; --navy-deep:#0b1833; --gold:#a97c14; --gold-bright:#EEB704;
+  --navy:#13254a; --navy-deep:#0b1833; --gold:#7a5807; --gold-bright:#EEB704;
   --bg:#f3f5f9; --surface:#ffffff; --surface-2:#e9edf5; --fg:#16213a; --muted:#566282; --line:#d3d9e6;
   --good:#1d7a4a; --good-bg:#e3f3ea; --gold-soft:#f6eed8;
   --f-display:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
@@ -149,7 +149,7 @@ html[data-theme="dark"] #v-home .tool{border-top-color:var(--gold)}
 #v-home footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 #v-home footer .in{padding-block:20px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 #v-home footer b{color:var(--gold)}
-#v-quiz{--navy:#13254a; --navy-deep:#0b1833; --gold:#a97c14; --gold-bright:#EEB704;
+#v-quiz{--navy:#13254a; --navy-deep:#0b1833; --gold:#7a5807; --gold-bright:#EEB704;
   --bg:#f3f5f9; --surface:#ffffff; --surface-2:#e9edf5; --fg:#16213a; --muted:#566282; --line:#d3d9e6;
   --good:#1d7a4a; --good-bg:#e3f3ea; --bad:#b4372f; --bad-bg:#fbe8e6;
   --on-gold:#13254a; --mast-fg:#f4ead1;
@@ -475,12 +475,12 @@ html[data-theme="dark"] #v-reviewer{--paper:#08112A; --sheet:#0F1A38; --ink:#E8E
 #v-reviewer .je td.ex{padding-left:16px;font-size:13.5px}
 #v-reviewer .quiz{padding:14px}
 #v-reviewer .quiz button{font-size:15px}}
-#v-reviewer{--paper:#f3f5f9;--sheet:#ffffff;--ink:#16213a;--muted:#566282;--rule:#d3d9e6;--rule-strong:#b3bdd3;--green:#13254a;--green-soft:#e9edf5;--red:#b4372f;--red-soft:#fbe8e6;--blue:#a97c14;--blue-soft:#f6eed8;--gold:#EEB704;--navy:#0b1833;--on-navy:#f4ead1;--active:#13254a;--good:#1d7a4a;--good-bg:#e3f3ea;--display:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;--body:"Source Sans 3","Segoe UI",system-ui,sans-serif;--mono:"Source Sans 3","Segoe UI",system-ui,sans-serif;--label:"Source Sans 3","Segoe UI",system-ui,sans-serif}
+#v-reviewer{--paper:#f3f5f9;--sheet:#ffffff;--ink:#16213a;--muted:#566282;--rule:#d3d9e6;--rule-strong:#b3bdd3;--green:#13254a;--green-soft:#e9edf5;--red:#b4372f;--red-soft:#fbe8e6;--blue:#7a5807;--blue-soft:#f6eed8;--gold:#EEB704;--navy:#0b1833;--on-navy:#f4ead1;--active:#13254a;--good:#1d7a4a;--good-bg:#e3f3ea;--display:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;--body:"Source Sans 3","Segoe UI",system-ui,sans-serif;--mono:"Source Sans 3","Segoe UI",system-ui,sans-serif;--label:"Source Sans 3","Segoe UI",system-ui,sans-serif}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) #v-reviewer{--paper:#08122a;--sheet:#0f1d3d;--ink:#e8ecf5;--muted:#9aa6c2;--rule:#24375f;--rule-strong:#3a4f80;--green:#EEB704;--green-soft:#16284f;--red:#ff8a80;--red-soft:#3d1a1f;--blue:#EEB704;--blue-soft:#2b2614;--gold:#EEB704;--navy:#0b1833;--on-navy:#f4ead1;--active:#16284f;--good:#5fd197;--good-bg:#0f3326;color-scheme:dark}}
 html[data-theme="dark"] #v-reviewer{--paper:#08122a;--sheet:#0f1d3d;--ink:#e8ecf5;--muted:#9aa6c2;--rule:#24375f;--rule-strong:#3a4f80;--green:#EEB704;--green-soft:#16284f;--red:#ff8a80;--red-soft:#3d1a1f;--blue:#EEB704;--blue-soft:#2b2614;--gold:#EEB704;--navy:#0b1833;--on-navy:#f4ead1;--active:#16284f;--good:#5fd197;--good-bg:#0f3326;color-scheme:dark}
 #v-reviewer .quiz button.right{background:var(--good-bg);border-color:var(--good)}
 #v-reviewer .quiz.ok .why .v{color:var(--good)}
-#v-reviewer .meter .bar i{background:linear-gradient(90deg,#a97c14,#EEB704)}
+#v-reviewer .meter .bar i{background:linear-gradient(90deg,#7a5807,#EEB704)}
 #v-reviewer .mast{border-bottom-color:#EEB704}
 #v-reviewer .mast .chip.same{background:#13254a;color:#dce4f7}
 #v-reviewer .nav-top .brand{color:#ffffff;background:#0b1833;padding:4px 10px;border-radius:6px}
@@ -1070,12 +1070,12 @@ html[data-theme="dark"] :is(#v-cfas,#v-far){--paper:#08112A; --sheet:#0F1A38; --
 :is(#v-cfas,#v-far) .je td.ex{padding-left:16px;font-size:13.5px}
 :is(#v-cfas,#v-far) .quiz{padding:14px}
 :is(#v-cfas,#v-far) .quiz button{font-size:15px}}
-:is(#v-cfas,#v-far){--paper:#f3f5f9;--sheet:#ffffff;--ink:#16213a;--muted:#566282;--rule:#d3d9e6;--rule-strong:#b3bdd3;--green:#13254a;--green-soft:#e9edf5;--red:#b4372f;--red-soft:#fbe8e6;--blue:#a97c14;--blue-soft:#f6eed8;--gold:#EEB704;--navy:#0b1833;--on-navy:#f4ead1;--active:#13254a;--good:#1d7a4a;--good-bg:#e3f3ea;--display:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;--body:"Source Sans 3","Segoe UI",system-ui,sans-serif;--mono:"Source Sans 3","Segoe UI",system-ui,sans-serif;--label:"Source Sans 3","Segoe UI",system-ui,sans-serif}
+:is(#v-cfas,#v-far){--paper:#f3f5f9;--sheet:#ffffff;--ink:#16213a;--muted:#566282;--rule:#d3d9e6;--rule-strong:#b3bdd3;--green:#13254a;--green-soft:#e9edf5;--red:#b4372f;--red-soft:#fbe8e6;--blue:#7a5807;--blue-soft:#f6eed8;--gold:#EEB704;--navy:#0b1833;--on-navy:#f4ead1;--active:#13254a;--good:#1d7a4a;--good-bg:#e3f3ea;--display:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;--body:"Source Sans 3","Segoe UI",system-ui,sans-serif;--mono:"Source Sans 3","Segoe UI",system-ui,sans-serif;--label:"Source Sans 3","Segoe UI",system-ui,sans-serif}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) :is(#v-cfas,#v-far){--paper:#08122a;--sheet:#0f1d3d;--ink:#e8ecf5;--muted:#9aa6c2;--rule:#24375f;--rule-strong:#3a4f80;--green:#EEB704;--green-soft:#16284f;--red:#ff8a80;--red-soft:#3d1a1f;--blue:#EEB704;--blue-soft:#2b2614;--gold:#EEB704;--navy:#0b1833;--on-navy:#f4ead1;--active:#16284f;--good:#5fd197;--good-bg:#0f3326;color-scheme:dark}}
 html[data-theme="dark"] :is(#v-cfas,#v-far){--paper:#08122a;--sheet:#0f1d3d;--ink:#e8ecf5;--muted:#9aa6c2;--rule:#24375f;--rule-strong:#3a4f80;--green:#EEB704;--green-soft:#16284f;--red:#ff8a80;--red-soft:#3d1a1f;--blue:#EEB704;--blue-soft:#2b2614;--gold:#EEB704;--navy:#0b1833;--on-navy:#f4ead1;--active:#16284f;--good:#5fd197;--good-bg:#0f3326;color-scheme:dark}
 :is(#v-cfas,#v-far) .quiz button.right{background:var(--good-bg);border-color:var(--good)}
 :is(#v-cfas,#v-far) .quiz.ok .why .v{color:var(--good)}
-:is(#v-cfas,#v-far) .meter .bar i{background:linear-gradient(90deg,#a97c14,#EEB704)}
+:is(#v-cfas,#v-far) .meter .bar i{background:linear-gradient(90deg,#7a5807,#EEB704)}
 :is(#v-cfas,#v-far) .mast{border-bottom-color:#EEB704}
 :is(#v-cfas,#v-far) .mast .chip.same{background:#13254a;color:#dce4f7}
 :is(#v-cfas,#v-far) .nav-top .brand{color:#ffffff;background:#0b1833;padding:4px 10px;border-radius:6px}
@@ -1099,7 +1099,7 @@ html[data-theme="dark"] :is(#v-cfas,#v-far){--paper:#08122a;--sheet:#0f1d3d;--in
 :root{
   --sw-bg:#e9edf5; --sw-card:#ffffff; --sw-fg:#16213a; --sw-muted:#566282; --sw-line:#d3d9e6; --sw-on:#0b1833; --sw-on-line:#0b1833;
   --lb-bad:#b4372f; --lb-bad-bg:#fbe8e6;
-  --cc-a:#13254a; --cc-b:#a97c14; --cc-c:#1d7a4a; --cc-o:#566282;
+  --cc-a:#13254a; --cc-b:#7a5807; --cc-c:#1d7a4a; --cc-o:#566282;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --sw-bg:#0b1833; --sw-card:#0f1d3d; --sw-fg:#e8ecf5; --sw-muted:#9aa6c2; --sw-line:#24375f; --sw-on:#16284f; --sw-on-line:#EEB704;
@@ -1274,7 +1274,7 @@ html.rd-open,html.rd-open body{overflow:hidden}
 :root{
   --ap-font:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
   --ap-text:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
-  --ap-navy:#0b1833; --ap-navy-2:#13254a; --ap-gold:#EEB704; --ap-gold-ink:#946a0c;
+  --ap-navy:#0b1833; --ap-navy-2:#13254a; --ap-gold:#EEB704; --ap-gold-ink:#7a5807;
   --ap-ground:#ffffff; --ap-light:#f5f5f7; --ap-ink:#0b1833; --ap-sub:#4a5675; --ap-hair:rgba(11,24,51,.12);
   --ap-darktile:#0b1833; --ap-darkink:#f5f5f7; --ap-darksub:#aeb8d0;
   --f-display:var(--ap-font); --f-body:var(--ap-text);
@@ -1388,7 +1388,7 @@ body::before{background:rgba(11,24,51,.9)}
 #v-home .ap-scr-nav span{padding:5px 7px;border-radius:6px}
 #v-home .ap-scr-nav span.on{background:#0b1833;color:#fff}
 #v-home .ap-scr-page{padding:16px 18px;display:grid;align-content:start;gap:8px}
-#v-home .ap-scr-page small{font-size:clamp(7px,1vw,10px);color:#946a0c;font-weight:600}
+#v-home .ap-scr-page small{font-size:clamp(7px,1vw,10px);color:#7a5807;font-weight:600}
 #v-home .ap-scr-page strong{font-family:var(--ap-font);font-size:clamp(10px,1.9vw,19px);line-height:1.15;color:#0b1833;letter-spacing:-.02em;padding-bottom:6px;border-bottom:2px solid #EEB704}
 #v-home .ap-scr-page em{display:block;height:clamp(4px,.7vw,7px);border-radius:4px;background:#dfe3ec}
 #v-home .ap-scr-page em.s{width:62%}
@@ -1397,7 +1397,7 @@ body::before{background:rgba(11,24,51,.9)}
 #v-home .ap-base{height:clamp(10px,1.6vw,16px);background:linear-gradient(#2a3452,#151c31);border-radius:0 0 14px 14px;margin:0 -5%}
 #v-home .ap-phone{position:absolute;right:max(4%,calc(50% - 400px));bottom:-28px;width:clamp(150px,21vw,218px);aspect-ratio:9/18.5;background:#101830;border-radius:clamp(24px,3.6vw,36px);padding:clamp(6px,.9vw,9px);box-shadow:0 30px 60px -24px rgba(0,0,0,.7)}
 #v-home .ap-ph-in{height:100%;background:#fff;border-radius:clamp(18px,2.8vw,28px);padding:clamp(18px,2.6vw,28px) clamp(9px,1.3vw,14px) 10px;display:grid;align-content:start;gap:clamp(4px,.7vw,7px);text-align:left;color:#0b1833}
-#v-home .ap-ph-in small{font-size:clamp(7px,.95vw,10px);color:#946a0c;font-weight:600}
+#v-home .ap-ph-in small{font-size:clamp(7px,.95vw,10px);color:#7a5807;font-weight:600}
 #v-home .ap-ph-in p{margin:0 0 4px;font-size:clamp(8px,1.15vw,12px);line-height:1.35;font-weight:600}
 #v-home .ap-ph-in span{font-size:clamp(8px,1.05vw,11px);border:1px solid #e3e6ee;border-radius:8px;padding:clamp(4px,.8vw,8px)}
 #v-home .ap-ph-in span.ok{background:#e3f3ea;border-color:#1d7a4a;color:#14532f;font-weight:600}
@@ -1435,7 +1435,7 @@ body::before{background:rgba(11,24,51,.9)}
 #v-home .ap-je small{display:block;margin-top:10px;color:var(--ap-sub);font-style:italic;font-size:13px}
 
 #v-home .ap-qcard{width:min(380px,100%);background:#fff;color:#0b1833;border-radius:20px 20px 0 0;padding:22px 20px 26px;display:grid;gap:8px;text-align:left;box-shadow:0 -10px 40px -20px rgba(0,0,0,.6)}
-#v-home .ap-qcard small{font-size:12px;color:#946a0c;font-weight:600}
+#v-home .ap-qcard small{font-size:12px;color:#7a5807;font-weight:600}
 #v-home .ap-qcard p{margin:0 0 4px;font:600 17px/1.3 var(--ap-font)}
 #v-home .ap-qcard span{border:1px solid #e3e6ee;border-radius:12px;padding:10px 12px;font-size:14px}
 #v-home .ap-qcard span.ok{background:#e3f3ea;border-color:#1d7a4a;color:#14532f;font-weight:600}
@@ -1452,7 +1452,7 @@ body::before{background:rgba(11,24,51,.9)}
 #v-home .ap-books b{font:700 26px/1 var(--ap-font);letter-spacing:-.02em}
 
 #v-home .ap-gwa{display:grid;gap:6px;margin-bottom:64px}
-#v-home .ap-gwa b{font:700 clamp(84px,11vw,120px)/.9 var(--ap-font);letter-spacing:-.04em;background:linear-gradient(180deg,#EEB704,#946a0c);-webkit-background-clip:text;background-clip:text;color:transparent}
+#v-home .ap-gwa b{font:700 clamp(84px,11vw,120px)/.9 var(--ap-font);letter-spacing:-.04em;background:linear-gradient(180deg,#EEB704,#7a5807);-webkit-background-clip:text;background-clip:text;color:transparent}
 #v-home .ap-gwa span{font-size:15px;color:var(--ap-sub)}
 
 #v-home .ap-sap{width:min(380px,100%);background:var(--ap-navy);color:#fff;border-radius:20px 20px 0 0;padding:22px 24px 28px;display:grid;gap:8px;text-align:left}
@@ -1524,7 +1524,7 @@ body::before{background:rgba(11,24,51,.9)}
 #v-home .ap-ribbon{background:var(--ap-tile-b)}
 
 /* ================= Stage 1a: design tokens + Tools / More navigation ================= */
-:root{--rv-navy:#0b1833;--rv-gold:#EEB704;--rv-gold-ink:#946a0c;--rv-off:#f5f5f7;--rv-char:#1d1d1f;--rv-gray:#6e6e73;
+:root{--rv-navy:#0b1833;--rv-gold:#EEB704;--rv-gold-ink:#7a5807;--rv-off:#f5f5f7;--rv-char:#1d1d1f;--rv-gray:#6e6e73;
   --rv-r-btn:8px;--rv-r-card:12px;--rv-ease:cubic-bezier(.2,.7,.2,1);--rv-dur:180ms}
 /* buttons: 8px corners everywhere; pills stay only for course switches and filter chips */
 #v-home .ap-btn,#v-quiz .btn,.lb-btn,#v-gwa .g-btn,#v-sap .btn,:is(#v-reviewer,#v-far,#v-cfas) .resetbtn,:is(#v-reviewer,#v-far,#v-cfas) .mbar button,#v-home .btn{border-radius:var(--rv-r-btn)}
@@ -1615,7 +1615,7 @@ body::before{background:rgba(11,24,51,.9)}
 
 /* ================= Design audit fixes ================= */
 /* Ink tokens shared by every page header (light: navy on white; dark: off-white on navy) */
-:root{--hd-ink:#0b1833;--hd-sub:#4a5675;--hd-accent:#946a0c;--hd-line:rgba(11,24,51,.12);--hd-panel:#f5f5f7}
+:root{--hd-ink:#0b1833;--hd-sub:#4a5675;--hd-accent:#7a5807;--hd-line:rgba(11,24,51,.12);--hd-panel:#f5f5f7}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hd-ink:#f5f5f7;--hd-sub:#c3cbe0;--hd-accent:#EEB704;--hd-line:rgba(255,255,255,.14);--hd-panel:#13254a}}
 :root[data-theme="dark"]{--hd-ink:#f5f5f7;--hd-sub:#c3cbe0;--hd-accent:#EEB704;--hd-line:rgba(255,255,255,.14);--hd-panel:#13254a}
 
@@ -8499,10 +8499,10 @@ XB.cfas={topics:{"1": ["Conceptual Framework", "", "1"], "2": ["PAS 1 Presentati
 {"t": 2, "s": "Multiple choice", "q": "Dividends recognized as distributions to owners are presented in", "c": ["the statement of changes in equity or the notes.", "the statement of profit or loss.", "other comprehensive income.", "the statement of financial position as a deduction from cash."], "e": "Dividends are a distribution to owners, not an expense.", "tf": false},
 {"t": 2, "s": "Multiple choice", "q": "Under PAS 1 as currently amended, an entity discloses its", "c": ["material accounting policy information.", "significant accounting policies.", "complete accounting manual.", "accounting policies only when they change."], "e": "The 2023 amendments replaced “significant accounting policies” with “material accounting policy information”.", "tf": false},
 {"t": 2, "s": "Identification", "q": "The time between the acquisition of assets for processing and their realization in cash or cash equivalents.", "c": ["Operating cycle", "Function of expense (cost of sales) method", "Total comprehensive income", "Offsetting"], "e": "Operating cycle: The time between the acquisition of assets for processing and their realization in cash or cash equivalents.", "tf": false},
-{"t": 2, "s": "Identification", "q": "The method of analyzing expenses that groups them into cost of sales, distribution costs and administrative expenses.", "c": ["Function of expense (cost of sales) method", "Total comprehensive income", "Offsetting", "PFRS 18 Presentation and Disclosure in Financial Statements 1)"], "e": "Function of expense (cost of sales) method: The method of analyzing expenses that groups them into cost of sales, distribution costs and administrative expenses.", "tf": false},
-{"t": 2, "s": "Identification", "q": "The amount equal to profit or loss plus other comprehensive income.", "c": ["Total comprehensive income", "Offsetting", "PFRS 18 Presentation and Disclosure in Financial Statements 1)", "Operating cycle"], "e": "Total comprehensive income: The amount equal to profit or loss plus other comprehensive income.", "tf": false},
-{"t": 2, "s": "Identification", "q": "The general feature that prohibits presenting assets net of liabilities unless a standard allows it.", "c": ["Offsetting", "PFRS 18 Presentation and Disclosure in Financial Statements 1)", "Operating cycle", "Function of expense (cost of sales) method"], "e": "Offsetting: The general feature that prohibits presenting assets net of liabilities unless a standard allows it.", "tf": false},
-{"t": 2, "s": "Identification", "q": "The standard that replaces PAS 1 for annual periods beginning on or after January 1, 2027.", "c": ["PFRS 18 Presentation and Disclosure in Financial Statements 1)", "Operating cycle", "Function of expense (cost of sales) method", "Total comprehensive income"], "e": "PFRS 18 Presentation and Disclosure in Financial Statements 1): The standard that replaces PAS 1 for annual periods beginning on or after January 1, 2027.", "tf": false},
+{"t": 2, "s": "Identification", "q": "The method of analyzing expenses that groups them into cost of sales, distribution costs and administrative expenses.", "c": ["Function of expense (cost of sales) method", "Total comprehensive income", "Offsetting", "PFRS 18 Presentation and Disclosure in Financial Statements"], "e": "Function of expense (cost of sales) method: The method of analyzing expenses that groups them into cost of sales, distribution costs and administrative expenses.", "tf": false},
+{"t": 2, "s": "Identification", "q": "The amount equal to profit or loss plus other comprehensive income.", "c": ["Total comprehensive income", "Offsetting", "PFRS 18 Presentation and Disclosure in Financial Statements", "Operating cycle"], "e": "Total comprehensive income: The amount equal to profit or loss plus other comprehensive income.", "tf": false},
+{"t": 2, "s": "Identification", "q": "The general feature that prohibits presenting assets net of liabilities unless a standard allows it.", "c": ["Offsetting", "PFRS 18 Presentation and Disclosure in Financial Statements", "Operating cycle", "Function of expense (cost of sales) method"], "e": "Offsetting: The general feature that prohibits presenting assets net of liabilities unless a standard allows it.", "tf": false},
+{"t": 2, "s": "Identification", "key": "cfas:za00wz", "q": "The standard that replaces PAS 1 for annual periods beginning on or after January 1, 2027.", "c": ["PFRS 18 Presentation and Disclosure in Financial Statements", "Operating cycle", "Function of expense (cost of sales) method", "Total comprehensive income"], "e": "PFRS 18 Presentation and Disclosure in Financial Statements: The standard that replaces PAS 1 for annual periods beginning on or after January 1, 2027.", "tf": false},
 {"t": 3, "s": "Multiple choice", "q": "Which qualifies as a cash equivalent?", "c": ["A two-year bond acquired two months before maturity", "Listed ordinary shares held for trading", "A six-month time deposit acquired at issue", "Trade receivables due in thirty days"], "e": "Maturity is measured from the acquisition date — two months. Shares carry significant value risk; the six-month deposit exceeds three months; receivables are not investments.", "tf": false},
 {"t": 3, "s": "Multiple choice", "q": "Proceeds from the sale of a delivery van are classified as", "c": ["investing.", "operating.", "financing.", "a non-cash transaction."], "e": "Disposal of a long-term asset is investing.", "tf": false},
 {"t": 3, "s": "Multiple choice", "q": "Under PAS 7, interest paid may be classified as", "c": ["operating or financing.", "operating or investing.", "investing or financing.", "financing only."], "e": "Operating (it affects profit or loss) or financing (a cost of obtaining finance).", "tf": false},
@@ -9081,7 +9081,7 @@ $("qCourses").addEventListener("click",e=>{const a=e.target.closest("[data-qc]")
 function show(id){["setup","quiz","results","nb"].forEach(s=>$(s).hidden=s!==id);window.scrollTo({top:0,behavior:"instant"})}
 /* ---------- stable keys, bookmarks, mistakes, history (all in this browser) ---------- */
 function qkey(q){let h=5381;const s=q.q+"|"+q.c[0];for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return q.k+":"+(h>>>0).toString(36)}
-const KEYMAP={};BANK.forEach(x=>{x.key=qkey(x);KEYMAP[x.key]=x});
+const KEYMAP={};BANK.forEach(x=>{x.key=x.key||qkey(x);KEYMAP[x.key]=x});
 const BMK="rv_bookmarks",MSK="rv_mistakes",HSK="rv_history",DAY=864e5;
 const bms=()=>store.get(BMK,{})||{},mss=()=>store.get(MSK,{})||{},hist=()=>store.get(HSK,[])||[];
 function toggleBm(q){const b=bms();if(b[q.key])delete b[q.key];else b[q.key]=Date.now();store.set(BMK,b);return !!b[q.key]}
@@ -9374,7 +9374,10 @@ window.RVQuiz={
   }
   progress();
 
-  document.getElementById('reset-progress').addEventListener('click', function(){
+  var resetBtn=document.getElementById('reset-progress'), resetArmed=null;
+  resetBtn.addEventListener('click', function(){
+    if(!resetArmed){ resetBtn.textContent='Click again to clear'; resetArmed=setTimeout(function(){ resetArmed=null; resetBtn.textContent='Clear my ticks and answers'; },4000); return; }
+    clearTimeout(resetArmed); resetArmed=null; resetBtn.textContent='Clear my ticks and answers';
     state = {done:{}, quiz:{}}; save();
     ROOT.querySelectorAll('.studied input').forEach(function(cb){ cb.checked=false; mark(cb.dataset.topic,false); });
     quizzes.forEach(function(q){ q.classList.remove('ok','no'); q.querySelector('.why').hidden = true; q.querySelectorAll('button').forEach(function(b){ b.classList.remove('right','wrong'); }); });
