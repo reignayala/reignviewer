@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 
 
-<meta name="description" content="Accounting Fundamentals and CFAS reviewers, a quiz bank, SAP case study guides and a library of course books.">
+<meta name="description" content="Accounting Fundamentals and CFAS reviewers, a quiz bank and a library of course books.">
 <meta name="theme-color" content="#0b1833">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -515,121 +515,6 @@ html[data-theme="dark"] #v-reviewer{--paper:#08122a;--sheet:#0f1d3d;--ink:#e8ecf
 #v-quiz{min-height:calc(100vh - var(--sh))}
 
 
-/* ---------- SAP guide view: navy masthead, number panel, sticky case-study bar, step cards ---------- */
-#v-sap{--warn:#94560a;--warn-bg:#fcf0dc;--code-bg:#eef1f7;
-  background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) #v-sap{--warn:#f2b660;--warn-bg:#33250e;--code-bg:#16284f}}
-html[data-theme="dark"] #v-sap{--warn:#f2b660;--warn-bg:#33250e;--code-bg:#16284f}
-#v-sap *{box-sizing:border-box}
-#v-sap .wrap{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-#v-sap .mast{background:var(--navy-deep);color:#fff;border-bottom:3px solid var(--gold-bright)}
-#v-sap .mast .wrap{padding-block:clamp(26px,5vw,44px) clamp(22px,4vw,32px);display:grid;gap:10px}
-#v-sap .eyebrow{margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EEB704;font-weight:700}
-#v-sap h1{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,6vw,50px);line-height:1.04;letter-spacing:-.02em;margin:0;text-wrap:balance;color:#fff}
-#v-sap h1 em{font-style:normal;color:#EEB704}
-#v-sap .lede{margin:0;max-width:62ch;color:#c9cfe0;font-size:clamp(15px,2.2vw,17.5px)}
-#v-sap .credit{margin:0;font-size:14px;color:#aeb8d0}
-#v-sap .credit b{color:#EEB704;font-weight:600}
-
-/* number panel */
-#v-sap .me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;margin-top:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 18px}
-@media (max-width:720px){#v-sap .me{grid-template-columns:1fr}}
-#v-sap .me label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#EEB704;font-weight:700;margin-bottom:6px}
-#v-sap .me input{width:100%;max-width:220px;font:500 28px/1.1 var(--f-mono);letter-spacing:.08em;padding:10px 14px;border-radius:10px;border:2px solid #EEB704;background:#0b1833;color:#fff}
-#v-sap .me input:focus-visible{outline:3px solid #EEB704;outline-offset:2px}
-#v-sap .me .hint{margin:8px 0 0;font-size:13.5px;color:#aeb8d0}
-#v-sap .facts .n{color:#EEB704}
-#v-sap .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.12);border-radius:10px;overflow:hidden;align-self:start}
-#v-sap .facts div{background:#0b1833;padding:10px 12px;display:grid;gap:2px;min-width:0}
-#v-sap .facts span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#aeb8d0}
-#v-sap .facts b{font:500 15.5px/1.3 var(--f-mono);color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-
-/* sticky case-study bar */
-#v-sap nav.sn{position:sticky;top:var(--sh);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 4px 14px -10px rgba(11,24,51,.35)}
-#v-sap nav.sn .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-#v-sap nav.sn .wrap::-webkit-scrollbar{display:none}
-#v-sap nav.sn a{flex:none;color:var(--muted);text-decoration:none;font-weight:700;font-size:14.5px;padding:13px 12px 10px;border-bottom:3px solid transparent;white-space:nowrap}
-#v-sap nav.sn a:hover{color:var(--fg)}
-#v-sap nav.sn a[aria-current="true"]{color:var(--gold);border-bottom-color:var(--gold-bright)}
-#v-sap nav.sn a:focus-visible{outline:2px solid var(--gold-bright);outline-offset:-4px}
-
-#v-sap main .wrap{display:grid;gap:clamp(40px,7vw,60px);padding-block:28px 72px}
-#v-sap .sec{display:grid;gap:14px;scroll-margin-top:calc(var(--sh) + 62px);min-width:0}
-#v-sap .sh{display:grid;gap:4px;border-bottom:2px solid var(--gold-bright);padding-bottom:10px}
-#v-sap .sh .eyebrow{color:var(--gold)}
-#v-sap h2{font-family:var(--f-display);font-weight:700;font-size:clamp(23px,3.6vw,31px);line-height:1.15;margin:0;text-wrap:balance}
-#v-sap .intro{margin:0;max-width:68ch;color:var(--muted)}
-#v-sap .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-#v-sap .meter{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-#v-sap .meter b{color:var(--fg)}
-#v-sap .btn{font:inherit;font-weight:700;font-size:14px;padding:8px 14px;min-height:40px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
-#v-sap .btn:hover{border-color:var(--gold)}
-#v-sap .btn:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
-
-/* codes table */
-#v-sap .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-#v-sap table{border-collapse:collapse;width:100%;font-size:15px}
-#v-sap th,#v-sap td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-#v-sap tr:last-child td{border-bottom:0}
-#v-sap th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);font-weight:700}
-
-/* values */
-#v-sap .v{font-family:var(--f-mono);font-weight:500;font-size:.88em;background:var(--code-bg);color:var(--fg);padding:1px 6px;border-radius:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
-#v-sap .n{color:var(--gold);font-weight:700}
-#v-sap .ui{font-weight:700}
-
-/* step cards */
-#v-sap .steps{display:grid;gap:10px}
-#v-sap details.st{background:var(--surface);border:1px solid var(--line);border-radius:12px}
-#v-sap details.st[open]{border-color:var(--gold)}
-#v-sap details.st.done{border-left:4px solid var(--good)}
-#v-sap .st summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;min-height:58px}
-#v-sap .st summary::-webkit-details-marker{display:none}
-#v-sap .st summary:focus-visible{outline:2px solid var(--gold-bright);outline-offset:-2px;border-radius:12px}
-#v-sap .st .no{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:var(--navy-deep);color:#EEB704;font:500 15px/1 var(--f-mono)}
-#v-sap .st.done .no{background:var(--good);color:#fff}
-#v-sap .st .tt{display:grid;gap:2px;min-width:0}
-#v-sap .st .tt b{font-size:16.5px;line-height:1.3}
-#v-sap .st .tt small{font-size:13.5px;color:var(--muted)}
-#v-sap .chev{width:10px;height:10px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);margin:0 4px}
-#v-sap details[open] .chev{transform:rotate(-135deg)}
-#v-sap .bd{border-top:1px solid var(--line);padding:14px 16px 16px;display:grid;gap:12px;min-width:0}
-#v-sap .bd ol,#v-sap .bd ul{margin:0;padding-left:1.3em;display:grid;gap:7px}
-#v-sap .bd li{max-width:72ch}
-#v-sap .bd li::marker{color:var(--gold);font-weight:700}
-#v-sap .bd p{margin:0;max-width:72ch}
-#v-sap .note{border-radius:9px;padding:10px 13px;font-size:15px;background:var(--surface-2);max-width:76ch}
-#v-sap .note b:first-child{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
-#v-sap .note.warn{background:var(--warn-bg)}
-#v-sap .note.warn b:first-child{color:var(--warn)}
-#v-sap .note.ok{background:var(--good-bg)}
-#v-sap .note.ok b:first-child{color:var(--good)}
-#v-sap .note.why b:first-child{color:var(--gold)}
-#v-sap .donebox{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14.5px;cursor:pointer;justify-self:start;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px}
-#v-sap .donebox input{width:18px;height:18px;accent-color:var(--good);margin:0}
-#v-sap .donebox:has(input:checked){background:var(--good-bg);border-color:var(--good);color:var(--good)}
-
-/* document log */
-#v-sap .log{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:14px}
-#v-sap .log h3{grid-column:1/-1;margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-#v-sap .log label{display:grid;gap:3px;font-size:13.5px;color:var(--muted);font-weight:600}
-#v-sap .log input{font:500 15px/1.2 var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%}
-#v-sap .log input:focus-visible{outline:2px solid var(--gold-bright);outline-offset:1px}
-
-/* fixes */
-#v-sap .fixes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}
-#v-sap .fix{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--warn);border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start;min-width:0}
-#v-sap .fix h3{margin:0;font-size:16.5px;line-height:1.3}
-#v-sap .fix p{margin:0;font-size:15px}
-#v-sap .fix .sym{color:var(--muted)}
-#v-sap .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:0;padding:0;list-style:none}
-#v-sap .rules li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px;color:var(--muted)}
-#v-sap .rules b{display:block;color:var(--fg);font-size:15.5px}
-#v-sap footer{background:var(--navy-deep);color:#c9cfe0}
-#v-sap footer .wrap{padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px}
-#v-sap footer b{color:#EEB704}
-@media (max-width:760px){#v-sap nav.sn{top:var(--sh)}}
-@media (prefers-reduced-motion:no-preference){#v-sap .chev{transition:transform .2s}#v-sap details.st{transition:border-color .2s}}
 #v-home .tools{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:900px){#v-home .tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){#v-home .tools{grid-template-columns:1fr}}
@@ -646,9 +531,7 @@ html[data-theme="dark"] #v-sap{--warn:#f2b660;--warn-bg:#33250e;--code-bg:#16284
 }
 
 /* ---------- GWA Calculator (GWA calculator) ---------- */
-.rv-tabs .ts{display:none}
 @media (min-width:761px) and (max-width:1020px){.rv-tabs{gap:0}.rv-tabs a{padding:0 9px}.rv-tabs a svg{display:none}}
-@media (max-width:760px){.rv-tabs .tl{display:none}.rv-tabs .ts{display:inline}}
 
 #v-home .gcta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--navy-deep);color:#fff;border-radius:14px;padding:20px 22px;text-decoration:none;border-bottom:3px solid var(--gold-bright);transition:transform .15s,box-shadow .15s}
 #v-home .gcta:hover{transform:translateY(-2px);box-shadow:0 12px 28px -18px rgba(11,24,51,.6)}
@@ -1329,7 +1212,7 @@ body::before{background:rgba(11,24,51,.9)}
 }
 
 /* ---------- pills everywhere ---------- */
-#v-quiz .btn,.lb-btn,#v-gwa .g-btn,#v-sap .btn,:is(#v-reviewer,#v-far,#v-cfas) .resetbtn,:is(#v-reviewer,#v-far,#v-cfas) .mbar button,#v-home .btn{border-radius:980px}
+#v-quiz .btn,.lb-btn,#v-gwa .g-btn,:is(#v-reviewer,#v-far,#v-cfas) .resetbtn,:is(#v-reviewer,#v-far,#v-cfas) .mbar button,#v-home .btn{border-radius:980px}
 #v-quiz .btn{padding:11px 22px;font-weight:500}
 :is(#v-reviewer,#v-far,#v-cfas) .mast{border-radius:28px;border-bottom:0;padding:56px clamp(22px,5vw,64px) 44px}
 :is(#v-reviewer,#v-far,#v-cfas) .mast::after,#v-gwa .g-mast::after{display:none}
@@ -1339,9 +1222,9 @@ body::before{background:rgba(11,24,51,.9)}
 #v-quiz .mast{border-bottom:0}
 #v-quiz .mast .wrap{justify-content:center;text-align:center;padding-block:44px 36px}
 #v-quiz .brand{align-items:center}
-#v-quiz .eyebrow,#v-gwa .g-eye,#v-library .lb-eyebrow,#v-sap .eyebrow{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}
+#v-quiz .eyebrow,#v-gwa .g-eye,#v-library .lb-eyebrow{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}
 #v-quiz .brand h1{font-size:clamp(40px,7vw,64px);letter-spacing:-.03em}
-#v-gwa .g-mast,#v-library .lb-hero,#v-sap .mast{border-bottom:0}
+#v-gwa .g-mast,#v-library .lb-hero{border-bottom:0}
 
 /* ---------- home: tiles ---------- */
 #v-home{background:var(--ap-ground);color:var(--ap-ink);font-family:var(--ap-text)}
@@ -1455,11 +1338,6 @@ body::before{background:rgba(11,24,51,.9)}
 #v-home .ap-gwa b{font:700 clamp(84px,11vw,120px)/.9 var(--ap-font);letter-spacing:-.04em;background:linear-gradient(180deg,#EEB704,#7a5807);-webkit-background-clip:text;background-clip:text;color:transparent}
 #v-home .ap-gwa span{font-size:15px;color:var(--ap-sub)}
 
-#v-home .ap-sap{width:min(380px,100%);background:var(--ap-navy);color:#fff;border-radius:20px 20px 0 0;padding:22px 24px 28px;display:grid;gap:8px;text-align:left}
-#v-home .ap-sap small{font-size:12px;color:#EEB704;font-weight:600}
-#v-home .ap-sap b{font:600 40px/1 var(--ap-font);letter-spacing:.08em;border:2px solid #EEB704;border-radius:12px;padding:8px 14px;justify-self:start}
-#v-home .ap-sap span{display:flex;justify-content:space-between;font-size:14px;color:#c9cfe0;border-bottom:1px solid rgba(255,255,255,.12);padding:6px 0}
-#v-home .ap-sap i{font-style:normal;color:#EEB704;font-variant-numeric:tabular-nums}
 
 #v-home .ap-prog{width:min(460px,100%);display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:40px;text-align:left}
 #v-home .ap-prog .pc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px;display:grid;gap:6px}
@@ -1527,45 +1405,14 @@ body::before{background:rgba(11,24,51,.9)}
 :root{--rv-navy:#0b1833;--rv-gold:#EEB704;--rv-gold-ink:#7a5807;--rv-off:#f5f5f7;--rv-char:#1d1d1f;--rv-gray:#6e6e73;
   --rv-r-btn:8px;--rv-r-card:12px;--rv-ease:cubic-bezier(.2,.7,.2,1);--rv-dur:180ms}
 /* buttons: 8px corners everywhere; pills stay only for course switches and filter chips */
-#v-home .ap-btn,#v-quiz .btn,.lb-btn,#v-gwa .g-btn,#v-sap .btn,:is(#v-reviewer,#v-far,#v-cfas) .resetbtn,:is(#v-reviewer,#v-far,#v-cfas) .mbar button,#v-home .btn{border-radius:var(--rv-r-btn)}
+#v-home .ap-btn,#v-quiz .btn,.lb-btn,#v-gwa .g-btn,:is(#v-reviewer,#v-far,#v-cfas) .resetbtn,:is(#v-reviewer,#v-far,#v-cfas) .mbar button,#v-home .btn{border-radius:var(--rv-r-btn)}
 #v-home .ap-btn{transition:background var(--rv-dur) var(--rv-ease),color var(--rv-dur) var(--rv-ease)}
 /* cards and headers: 12px corners */
 :is(#v-reviewer,#v-far,#v-cfas) .mast{border-radius:var(--rv-r-card)}
-#v-home .ap-sheet,#v-home .ap-qcard,#v-home .ap-je,#v-home .ap-prog .pc,#v-home .ap-sap{border-radius:var(--rv-r-card)}
+#v-home .ap-sheet,#v-home .ap-qcard,#v-home .ap-je,#v-home .ap-prog .pc{border-radius:var(--rv-r-card)}
 
 /* ---------- navigation ---------- */
-.rv-tools{position:relative;display:flex;align-items:stretch}
-.rv-tools-b{display:flex;align-items:center;gap:6px;height:100%;padding:0 15px;border:0;background:transparent;cursor:pointer;
-  font-family:var(--ap-text,inherit);font-size:12.5px;font-weight:400;letter-spacing:-.01em;color:rgba(245,245,247,.82)}
-.rv-tools-b:hover,.rv-tools.open .rv-tools-b{color:#fff}
-.rv-tools-b.cur{color:var(--rv-gold)}
-.rv-tools-b svg{display:none;width:21px;height:21px;stroke:currentColor;fill:currentColor;stroke-width:0}
-.rv-tools-b .ts{display:none}
-.rv-tools-b .chev{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform var(--rv-dur) var(--rv-ease)}
-.rv-tools.open .chev{transform:translateY(1px) rotate(-135deg)}
-.rv-tools-b:focus-visible{outline:2px solid var(--rv-gold);outline-offset:-8px;border-radius:var(--rv-r-btn)}
-.rv-tools-m{position:absolute;top:100%;right:0;min-width:300px;margin-top:6px;padding:8px;background:var(--rv-navy);
-  border:1px solid rgba(255,255,255,.14);border-radius:var(--rv-r-card);z-index:60;animation:rvMenu var(--rv-dur) var(--rv-ease)}
-.rv-tools-m[hidden]{display:none}
-.rv-tools-h{margin:4px 10px 6px;font-size:12px;font-weight:600;color:rgba(245,245,247,.6)}
-.rv-tabs .rv-tools-m a{display:grid;gap:2px;height:auto;padding:10px;border-radius:var(--rv-r-btn);text-decoration:none;color:#f5f5f7;font-size:14px}
-.rv-tabs .rv-tools-m a b{font-weight:600}
-.rv-tabs .rv-tools-m a span{font-size:12.5px;color:rgba(245,245,247,.66);font-weight:400}
-.rv-tabs .rv-tools-m a:hover{background:rgba(255,255,255,.08)}
-.rv-tabs .rv-tools-m a[aria-current="page"] b{color:var(--rv-gold)}
-@keyframes rvMenu{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.rv-tools-m{animation:none}.rv-tools-b .chev{transition:none}#v-home .ap-btn{transition:none}}
-
-@media (max-width:760px){
-  .rv-tools{flex:1}
-  .rv-tools-b{flex:1;flex-direction:column;justify-content:center;gap:3px;padding:0 2px;font-size:10.5px}
-  .rv-tools-b svg{display:block}
-  .rv-tools-b .tl,.rv-tools-b .chev{display:none}
-  .rv-tools-b .ts{display:inline}
-  .rv-tools-m{position:fixed;left:8px;right:8px;top:auto;bottom:calc(var(--bb) + env(safe-area-inset-bottom,0px) + 8px);min-width:0;margin:0;padding:8px}
-  .rv-tabs .rv-tools-m a{padding:12px}
-  .rv-tabs .rv-tools-m a span{display:block}
-}
+@media (prefers-reduced-motion:reduce){#v-home .ap-btn{transition:none}}
 
 /* ================= Stage 1b: quiz tools, navigator, timer, notebook ================= */
 #v-quiz .nblinks{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 24px}
@@ -1623,31 +1470,18 @@ body::before{background:rgba(11,24,51,.9)}
 :is(#v-reviewer,#v-far,#v-cfas) .mast{background:transparent;color:var(--hd-ink);border:0;border-radius:0;padding:40px 0 4px;margin-top:0;margin-bottom:24px;overflow:visible}
 :is(#v-reviewer,#v-far,#v-cfas) .mast h1{color:var(--hd-ink);font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
 :is(#v-reviewer,#v-far,#v-cfas) .mast .legend,:is(#v-reviewer,#v-far,#v-cfas) .mast .legend span{color:var(--hd-sub);font-size:16px;margin-top:8px}
-#v-quiz .mast,#v-sap .mast,#v-gwa .g-mast,#v-library .lb-hero{background:transparent;color:var(--hd-ink);border-bottom:0}
+#v-quiz .mast,#v-gwa .g-mast,#v-library .lb-hero{background:transparent;color:var(--hd-ink);border-bottom:0}
 #v-gwa .g-mast::after{display:none}
 #v-quiz .mast .wrap{padding-block:40px 4px;justify-content:flex-start}
 #v-quiz .mast .brand{text-align:left}
-#v-quiz .mast h1,#v-sap h1,#v-gwa .g-mast h1,#v-library .lb-hero h1{color:var(--hd-ink);font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0}
-#v-quiz .mast h1 em,#v-sap h1 em,#v-gwa .g-mast h1 .v{color:var(--hd-accent)}
+#v-quiz .mast h1,#v-gwa .g-mast h1,#v-library .lb-hero h1{color:var(--hd-ink);font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0}
+#v-quiz .mast h1 em,#v-gwa .g-mast h1 .v{color:var(--hd-accent)}
 #v-gwa .g-mast h1 .r{color:var(--hd-ink)}
-#v-sap .mast .wrap{padding-block:40px 24px}
 #v-gwa .g-mast .g-in{padding-block:40px 8px}
 #v-library .lb-hero .lb-in{padding-block:40px 0}
-#v-sap .eyebrow,#v-gwa .g-eye,#v-library .lb-eyebrow{color:var(--hd-accent);font-size:13px;letter-spacing:0;text-transform:none;font-weight:600}
-#v-sap .lede,#v-gwa .g-mast p:not(.g-eye),#v-library .lb-lede{color:var(--hd-sub)}
+#v-gwa .g-eye,#v-library .lb-eyebrow{color:var(--hd-accent);font-size:13px;letter-spacing:0;text-transform:none;font-weight:600}
+#v-gwa .g-mast p:not(.g-eye),#v-library .lb-lede{color:var(--hd-sub)}
 #v-library .lb-figs{display:none}
-/* SAP number panel on light ground */
-#v-sap .me{background:var(--hd-panel);border:1px solid var(--hd-line);border-radius:12px}
-#v-sap .me label{color:var(--hd-ink);font-size:13px;letter-spacing:0;text-transform:none;font-weight:600}
-#v-sap .me input{background:var(--bg);color:var(--fg);border:1.5px solid var(--hd-line);border-radius:8px}
-#v-sap .me input:focus-visible{outline:2px solid #EEB704;outline-offset:2px;border-color:#EEB704}
-#v-sap .me .hint{color:var(--hd-sub)}
-#v-sap .facts{background:var(--hd-line);border-radius:8px}
-#v-sap .facts div{background:var(--bg)}
-#v-sap .facts span{color:var(--hd-sub);letter-spacing:0;text-transform:none;font-size:12px}
-#v-sap .facts b{color:var(--fg)}
-#v-sap .facts .n,#v-sap .me .n{color:var(--hd-accent)}
-
 /* 2. Course switch: visible active state in dark mode; no truncation on phones */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #content .rv-sw a.rv-sw-a[aria-current="page"]{background:#f5f5f7}:root:not([data-theme="light"]) #content .rv-sw a.rv-sw-a[aria-current="page"] b{color:#0b1833}}
 :root[data-theme="dark"] #content .rv-sw a.rv-sw-a[aria-current="page"]{background:#f5f5f7}
@@ -1693,6 +1527,7 @@ html[data-theme="dark"] #v-gwa .g-card{border-top-color:var(--line)}
 #v-home .ap-gwa b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ap-ink)}
 #v-home .ap-cell{min-height:0;padding-bottom:48px;align-content:start;grid-template-rows:auto}
 #v-home .ap-cell > :last-child{margin-top:24px}
+@media (min-width:821px){#v-home .ap-wide{grid-column:1/-1}#v-home .ap-wide .ap-prog{width:min(980px,100%);grid-template-columns:repeat(4,minmax(0,1fr))}}
 #v-home .ap-sheet,#v-home .ap-qcard,#v-home .ap-je{box-shadow:none;border:1px solid var(--ap-hair)}
 #v-home .ap-map .row{background:transparent;border-radius:0;border-top:1px solid var(--ap-hair)}
 #v-home :is(.ap-sub,.ap-note,h2,h3){text-wrap:balance}
@@ -1733,14 +1568,7 @@ html[data-theme="dark"] #v-gwa .g-card{border-top-color:var(--line)}
       <a href="#study" data-view="study"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6"/></svg><span>Review</span></a>
       <a href="#quiz" data-view="quiz"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span>Quiz</span></a>
       <a href="#library" data-view="library"><svg viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M14.2 5.4l3.5-.9 3.6 14.6-3.5.9z"/></svg><span>Library</span></a>
-      <div class="rv-tools" id="rvTools">
-        <button type="button" class="rv-tools-b" id="rvToolsBtn" aria-expanded="false" aria-controls="rvToolsMenu"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span class="tl">Tools</span><span class="ts">More</span><i class="chev" aria-hidden="true"></i></button>
-        <div class="rv-tools-m" id="rvToolsMenu" hidden>
-          <p class="rv-tools-h">Tools</p>
-          <a href="#gwa" data-view="gwa"><b>GWA Calculator</b><span>Term and cumulative GWA, Dean's Honors List check</span></a>
-          <a href="#sap" data-view="sap"><b>SAP guide</b><span>Global Bike case studies, filled in for your number</span></a>
-        </div>
-      </div>
+      <a href="#gwa" data-view="gwa"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><span>GWA</span></a>
     </nav>
     <button class="rv-theme" id="themeBtn" type="button" aria-label="Theme: automatic"></button>
   </div>
@@ -1870,14 +1698,7 @@ html[data-theme="dark"] #v-gwa .g-card{border-top-color:var(--line)}
       <div class="ap-gwa" aria-hidden="true"><b>3.62</b><span>Example term GWA</span></div>
     </section>
 
-    <section class="ap-cell ap-light" aria-labelledby="ap-sap-h">
-      <h3 id="ap-sap-h">SAP guide</h3>
-      <p>Click-by-click steps for the Global Bike case studies, filled in with your student number.</p>
-      <div class="ap-ctas sm"><a class="ap-btn ap-fill" href="#sap" data-view="sap">Open SAP guide</a></div>
-      <div class="ap-sap" aria-hidden="true"><small>Your student number</small><b>104</b><span>Customer <i>2104</i></span><span>Material <i>DXTR1104</i></span></div>
-    </section>
-
-    <section class="ap-cell ap-dark" aria-labelledby="h-prog">
+    <section class="ap-cell ap-dark ap-wide" aria-labelledby="h-prog">
       <h3 id="h-prog">Your progress</h3>
       <p>Saved in this browser.</p>
       <div class="ap-prog">
@@ -1901,7 +1722,7 @@ html[data-theme="dark"] #v-gwa .g-card{border-top-color:var(--line)}
       <nav class="ap-cols" aria-label="Site">
         <div><h4>Study</h4><a href="#reviewer" data-view="reviewer">Fundamentals</a><a href="#far" data-view="far">FAR</a><a href="#cfas" data-view="cfas">CFAS</a></div>
         <div><h4>Practice</h4><a href="#quiz" data-view="quiz">Quiz</a><a href="#library" data-view="library">Library</a></div>
-        <div><h4>Tools</h4><a href="#gwa" data-view="gwa">GWA Calculator</a><a href="#sap" data-view="sap">SAP guide</a></div>
+        <div><h4>Tools</h4><a href="#gwa" data-view="gwa">GWA Calculator</a></div>
       </nav>
       <p class="ap-legal">Reignviewer by Reignhold Harry. Progress, scores and grades are saved only in this browser.</p>
     </div>
@@ -6867,420 +6688,6 @@ Dec 31 | Depreciation expense | 421,516 |
 </main>
 </div>
 
-<!-- ===================== SAP GUIDE ===================== -->
-<div class="view" id="v-sap" hidden>
-<header class="mast"><div class="wrap">
-  <p class="eyebrow">SAP S/4HANA · Global Bike case studies</p>
-  <h1>SAP <em>step by step</em></h1>
-  <p class="lede">Click-by-click walkthroughs for the Sales and Distribution, Accounts Payable and Accounts Receivable case studies, with every code filled in for your own student number.</p>
-  
-  <div class="me">
-    <div>
-      <label for="sap-num">Your student number</label>
-      <input id="sap-num" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="###" aria-describedby="sap-num-hint">
-      <p class="hint" id="sap-num-hint">The last three digits of your login, e.g. LEARN-<b>104</b> → 104. Every code shown in gold switches to your number.</p>
-    </div>
-    <div class="facts" aria-live="polite">
-      <div><span>Login</span><b>LEARN-<span class="n">###</span></b></div>
-      <div><span>Today</span><b><span class="d-today"></span></b></div>
-      <div><span>One month later</span><b><span class="d-month"></span></b></div>
-      <div><span>Period / year</span><b><span class="d-per"></span> / <span class="d-year"></span></b></div>
-    </div>
-  </div>
-</div></header>
-
-<nav class="sn" aria-label="Case studies"><div class="wrap">
-  <a href="#sap-start">Before you start</a><a href="#sap-sd">Sales (SD)</a><a href="#sap-ap">Payables (FI-AP)</a><a href="#sap-ar">Receivables (FI-AR)</a><a href="#sap-fix">When it goes wrong</a><a href="#sap-ch">Challenges</a>
-</div></nav>
-
-<main><div class="wrap">
-
-<!-- ---------------- BEFORE YOU START ---------------- -->
-<section class="sec" id="sap-start">
-  <header class="sh"><p class="eyebrow">Read once</p><h2>Before you start</h2></header>
-  <ul class="rules">
-    <li><b>Your number is everything</b>Hundreds of students share one system. Your <span class="n">###</span> in names, search terms and references is how you find your own records.</li>
-    <li><b>Dates are US format</b>Type MM/DD/YYYY, or use the calendar picker beside the field.</li>
-    <li><b>Yellow means warning</b>Read it, press Enter once, then continue. Red means error: something must be fixed.</li>
-    <li><b>Click Post once</b>Each click that goes through can create a duplicate document. Wait for the message.</li>
-    <li><b>Write numbers down</b>Every document number feeds a later step. Use the log boxes on this page.</li>
-    <li><b>Back, not Exit</b>Use the &lt; arrow beside the SAP logo (or F3). Exit can throw away unsaved work.</li>
-  </ul>
-  <div class="tbl"><table>
-    <thead><tr><th>Code you will type</th><th>What it is</th><th>Used in</th></tr></thead>
-    <tbody>
-      <tr><td><span class="v">US00</span></td><td>Company code, Global Bike Inc.</td><td>All three</td></tr>
-      <tr><td><span class="v">UE00</span> / <span class="v">WH</span> / <span class="v">BI</span></td><td>Sales org US East / Wholesale / Bicycles</td><td>SD</td></tr>
-      <tr><td><span class="v">MI00</span> · <span class="v">FG00</span></td><td>Plant and shipping point Miami · storage location Finished Goods</td><td>SD</td></tr>
-      <tr><td><span class="v">DXTR1<span class="n">###</span></span> · <span class="v">PRTR1<span class="n">###</span></span></td><td>Deluxe and Professional Touring Bike (black)</td><td>SD</td></tr>
-      <tr><td><span class="v">1810000</span></td><td>Bank 1, for incoming payments</td><td>SD, FI-AR</td></tr>
-      <tr><td><span class="v">180<span class="n">###</span>5</span> · <span class="v">330<span class="n">###</span>5</span> · <span class="v">631<span class="n">###</span>5</span></td><td>Your bank, reconciliation and rent expense accounts</td><td>FI-AP</td></tr>
-      <tr><td><span class="v">4000000</span></td><td>Sales revenue account</td><td>FI-AR</td></tr>
-      <tr><td><span class="v">G<span class="n">###</span></span></td><td>Your balance sheet statement version</td><td>FI-AP, FI-AR</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<!-- ---------------- SD ---------------- -->
-<section class="sec" id="sap-sd" data-group="sd">
-  <header class="sh"><p class="eyebrow">Order to cash · about 100 minutes</p><h2>Sales and Distribution (SD)</h2></header>
-  <p class="intro">You create a customer, then take one order from inquiry to payment: inquiry → quotation → sales order → delivery → picking and goods issue → invoice → payment. Every app is in the space <b class="ui">Sales and Distribution</b>; the role changes as the work changes hands.</p>
-  <div class="row"><span class="meter" data-meter="sd"></span><button type="button" class="btn" data-toggle="sd">Expand all</button></div>
-  <div class="steps">
-
-<details class="st" id="sap-sd1"><summary><span class="no">1</span><span class="tt"><b>Create the customer</b><small>Sales Representative · Manage Business Partner Master Data</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-
-<ol>
-<li><b class="ui">Create → Organization</b>, BP role <b class="ui">FLCU00 | FI Customer</b>. Title Company, Name 1 <span class="v">The Bike Zone <span class="n">###</span></span>, Street <span class="v">2144 N Orange Ave</span>, City <span class="v">Orlando</span>, Postal Code <span class="v">32804</span>, Country <span class="v">US</span>, Region <span class="v">FL</span>, Language <span class="v">EN</span>. Confirm.</li>
-<li>Search Term 1 <span class="v"><span class="n">###</span></span>. Address → Address Details → <b class="ui">></b> → <b class="ui">Show More</b> → Transportation Zone <b class="ui">Region East</b> → <b class="ui">Apply</b> → <b class="ui">Create</b>. Write down the <b class="ui">BP number</b> shown in the header.</li>
-<li>Edit → Roles → <b class="ui">></b> on FLCU00 → Company Codes → <b class="ui">Create</b>: <span class="v">US00</span>, Reconciliation Account <span class="v">1200000</span>, Sort Key <span class="v">001</span>, Payment Terms <span class="v">0001</span>. <b class="ui">Apply</b>, <b class="ui">Apply</b>, <b class="ui">Save</b>.</li>
-<li>Edit → Roles → <b class="ui">Create</b> role <b class="ui">FLCU01 | Customer</b> → <b class="ui">></b> → Sales Areas → <b class="ui">Create</b> <span class="v">UE00 / WH / BI</span>. On Sales Area Details: Sales District <span class="v">US0001</span>, Currency <span class="v">USD</span>, Incoterms <span class="v">FOB</span> / <span class="v">Miami</span>, Payment Terms <span class="v">0001</span>, Delivery Priority Normal item, Shipping Conditions Standard, Delivering Plant <span class="v">MI00</span>, Account Assignment Group Domestic Revenues, Partial delivery allowed, Price Group Bulk Buyer, Customer Pricing Procedure <span class="v">1</span>. Taxes tab: <span class="v">0</span> for all three. <b class="ui">Apply</b>, <b class="ui">Apply</b>, <b class="ui">Save</b>.</li>
-<li>Contact person: <b class="ui">Create → Person</b>, role <b class="ui">BUP001</b>, surname ending in <span class="n">###</span>, Country <span class="v">US</span>, Language <span class="v">EN</span>, Search Term 1 <span class="v"><span class="n">###</span></span>. Then on the customer's <b class="ui">Contacts</b> tab, add that person and <b class="ui">Save</b>.</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-sd1"> Done with this step</label></div></details>
-
-<details class="st" id="sap-sd2"><summary><span class="no">2</span><span class="tt"><b>Inquiry</b><small>Sales Person · Manage Sales Inquiries</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li><b class="ui">Create Inquiry</b>. Type <span class="v">IN</span>, Sales Org <span class="v">UE00</span>, Distribution Channel <span class="v">WH</span>, Division <span class="v">BI</span>. Continue.</li>
-<li>Sold-to Party: your BP number. Customer Reference <span class="v"><span class="n">###</span></span>. Cust. Ref. Date and <b class="ui">Valid From</b> <span class="v"><span class="d-today"></span></span>. Valid To and Requested Delivery Date <span class="v"><span class="d-month"></span></span>.</li>
-<li>Items: <span class="v">DXTR1<span class="n">###</span></span> quantity <span class="v">5</span>, <span class="v">PRTR1<span class="n">###</span></span> quantity <span class="v">2</span>. Press Enter. Net value should be <b class="ui">21,400.00 USD</b>.</li>
-<li>Tick the small box at the left of both rows, then click the <b class="ui">first icon</b> above the item table (Item details). The title changes to <b class="ui">Create Inquiry: Item Data</b>.</li>
-<li>On <b class="ui">Sales A</b>, set Order Probability <span class="v">70</span>. On <b class="ui">Shipping</b>, Storage Location <span class="v">FG00</span>. Press Enter, click <b class="ui">></b> (next item) and repeat for item 20.</li>
-<li>Click <b class="ui"><</b> back. Expected order value: <b class="ui">14,980.00</b>. Click <b class="ui">Save</b> and write down the inquiry number.</li>
-</ol>
-<p class="note warn"><b>Net value 0?</b>Valid From is empty, so SAP has no pricing date. Fill it, press Enter, and check Pricing Date in the item details.</p>
-<p class="note"><b>Item detail tab ≠ Item Data screen</b>The "Item detail" tab on the overview has no Order Probability. Use the Item details icon instead.</p>
-<label class="donebox"><input type="checkbox" id="sap-ck-sd2"> Done with this step</label></div></details>
-
-<details class="st" id="sap-sd3"><summary><span class="no">3</span><span class="tt"><b>Quotation with two discounts</b><small>Sales Representative · Manage Sales Quotations – Version 2</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li><b class="ui">Create with Reference</b>: your inquiry number, type <b class="ui">Quotation (QT)</b>. Click <b class="ui">Create with Reference</b>.</li>
-<li>Cust. Reference <span class="v"><span class="n">###</span></span>, Document Date <span class="v"><span class="d-today"></span></span>, Valid To <span class="v"><span class="d-month"></span></span>.</li>
-<li>Items tab → <b class="ui">></b> on the Deluxe Touring Bike → Prices → <b class="ui">Create</b> → condition <b class="ui">Material (K004)</b> → <b class="ui">Create</b> → amount <span class="v">50</span> → Enter → <b class="ui">Apply</b>.</li>
-<li>Back on the quotation: Prices → <b class="ui">Price Elements</b> → <b class="ui">Create</b> → <b class="ui">% Discount from Net (RA00)</b> → <b class="ui">Create</b> → <span class="v">5</span> → Enter.</li>
-<li>Net value should be <b class="ui">20,092.50 USD</b>. <b class="ui">Save</b> and write down the quotation number.</li>
-</ol>
-<p class="note why"><b>Where 20,092.50 comes from</b>21,400 − (50 × 5 bikes = 250) = 21,150, then − 5% (1,057.50) = 20,092.50. SAP shows the RA00 rate as −5; that is normal.</p>
-<label class="donebox"><input type="checkbox" id="sap-ck-sd3"> Done with this step</label></div></details>
-
-<details class="st" id="sap-sd4"><summary><span class="no">4</span><span class="tt"><b>Sales order</b><small>Sales Representative · Manage Sales Orders – Version 2</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li><b class="ui">Create with Reference → Create from Quotation</b>: your quotation number, type <b class="ui">Standard Order (OR)</b>.</li>
-<li>Customer Reference <span class="v"><span class="n">###</span></span>, Document Date <span class="v"><span class="d-today"></span></span>. Net value still 20,092.50.</li>
-<li><b class="ui">Save</b> and write down the sales order number. It may be short (a few digits).</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-sd4"> Done with this step</label></div></details>
-
-<details class="st" id="sap-sd5"><summary><span class="no">5</span><span class="tt"><b>Check stock (before)</b><small>Sales Representative · Stock – Multiple Materials</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>In <b class="ui">Material</b>, type <span class="v">DXTR1<span class="n">###</span></span>, press Enter, type <span class="v">PRTR1<span class="n">###</span></span>, press Enter. Or use value help with <span class="v">*TOURING BIKE* *<span class="n">###</span></span>.</li>
-<li>Plant <span class="v">MI00</span>, Storage Location <span class="v">FG00</span>, <b class="ui">Go</b>.</li>
-<li>Scroll right and note <b class="ui">Unrestricted Stock</b> for both bikes.</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-sd5"> Done with this step</label></div></details>
-
-<details class="st" id="sap-sd6"><summary><span class="no">6</span><span class="tt"><b>Track the order</b><small>Sales Representative · Track Sales Orders</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>Search <span class="v"><span class="n">###</span></span>, <b class="ui">Go</b>, open your order. Look at the Process Flow: quotation "fully referenced", order "open".</li>
-<li>Process Flow → click the order → <b class="ui">Change Sales Order</b>. Items tab: Availability should say Confirmed. Prices tab: both discounts. Leave without changing anything.</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-sd6"> Done with this step</label></div></details>
-
-<details class="st" id="sap-sd7"><summary><span class="no">7</span><span class="tt"><b>Create the delivery</b><small>Warehouse Employee · Create Outbound Deliveries – From Sales Orders</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>Expand the header (⌄). Ship-to Party: your BP number. Shipping Point <span class="v">MI00</span>.</li>
-<li><b class="ui">Clear Planned Creation Date</b> (it defaults to "Today and Tomorrow"), then <b class="ui">Go</b>.</li>
-<li>Tick only your order and click <b class="ui">Create Deliveries (1)</b>. "Logs created: 1" means it worked.</li>
-</ol>
-<p class="note warn"><b>Only other students' orders show?</b>The date filter is hiding yours. Clear it, or type your sales order number in Sales Document.</p>
-<label class="donebox"><input type="checkbox" id="sap-ck-sd7"> Done with this step</label></div></details>
-
-<details class="st" id="sap-sd8"><summary><span class="no">8</span><span class="tt"><b>Pick and post goods issue</b><small>Warehouse · Manage Outbound Deliveries</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>Expand header. Ship-to Party: your BP. Shipping Point <span class="v">MI00</span>. Overall Status <b class="ui">All Open Deliveries</b>. <b class="ui">Go</b>. Write down the delivery number (8000…).</li>
-<li>Click <b class="ui">Pick</b>. Picking Quantity <span class="v">5</span> for DXTR1<span class="n">###</span>, <span class="v">2</span> for PRTR1<span class="n">###</span>. Click <b class="ui">Save</b>. Picking Status changes to Completely Processed.</li>
-<li>Click <b class="ui">Post GI</b>. Status: GI Posted, with a material document number (49…).</li>
-</ol>
-<p class="note warn"><b>Post GI error?</b>Open each item (>) and set Storage Location <span class="v">FG00</span>, then Save and Post GI again.</p>
-<label class="donebox"><input type="checkbox" id="sap-ck-sd8"> Done with this step</label></div></details>
-
-<details class="st" id="sap-sd9"><summary><span class="no">9</span><span class="tt"><b>Check stock (after) and track again</b><small>Stock – Multiple Materials · Track Sales Orders</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>Repeat step 5. Stock is now 5 and 2 lower.</li>
-<li>Optional: Track Sales Orders shows the delivery and "Partially processed".</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-sd9"> Done with this step</label></div></details>
-
-<details class="st" id="sap-sd10"><summary><span class="no">10</span><span class="tt"><b>Create and post the invoice</b><small>AR Accountant · Create Billing Documents · Manage Billing Documents</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>Create Billing Documents: Sold-to Party = your BP, <b class="ui">Go</b>. Tick your order, <b class="ui">Create Billing Documents</b>. Check Process Flow and Pricing Elements, then <b class="ui">Save</b>.</li>
-<li>Manage Billing Documents: Sold-to Party = your BP, <b class="ui">Go</b>. Tick the invoice, <b class="ui">Post</b>. Write down the billing document number (9000…).</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-sd10"> Done with this step</label></div></details>
-
-<details class="st" id="sap-sd11"><summary><span class="no">11</span><span class="tt"><b>Receive the payment</b><small>AR Accountant · Post Incoming Payments</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>Company Code <span class="v">US00</span>. Posting and Journal Entry Date <span class="v"><span class="d-today"></span></span>. Period <span class="v"><span class="d-per"></span></span>. Journal Entry Type <span class="v">DZ</span>.</li>
-<li>G/L Account <span class="v">1810000</span>, Amount <span class="v">20,092.50</span> USD.</li>
-<li>Account Type <b class="ui">Customer</b>, Account ID = your BP. Click <b class="ui">Show Items</b> (also labeled Propose Items).</li>
-<li>Click <b class="ui">Clear >></b> on your invoice line. Balance turns <b class="ui">0.00</b>. Click <b class="ui">Post</b> once. Write down the journal entry (1400…).</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-sd11"> Done with this step</label></div></details>
-
-<details class="st" id="sap-sd12"><summary><span class="no">12</span><span class="tt"><b>Review the document flow</b><small>Sales Representative · Track Sales Orders</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>Search <span class="v"><span class="n">###</span></span>: Completely Processed, Completely Shipped, Completely Invoiced.</li>
-<li>Process Flow → journal entry → <b class="ui">Manage Journal Entries</b> → Related Documents → expand all. Or click the order number → <b class="ui">Display Document Flow – Sales Order</b>.</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-sd12"> Done with this step</label></div></details>
-
-  </div>
-  <div class="log" data-log="sd">
-    <h3>My SD numbers · optional notepad, saved on this device only</h3>
-    <label>Business partner<input id="sap-log-sd-bp" type="text" autocomplete="off"></label>
-    <label>Inquiry<input id="sap-log-sd-inq" type="text" autocomplete="off"></label>
-    <label>Quotation<input id="sap-log-sd-qt" type="text" autocomplete="off"></label>
-    <label>Sales order<input id="sap-log-sd-so" type="text" autocomplete="off"></label>
-    <label>Delivery<input id="sap-log-sd-dl" type="text" autocomplete="off"></label>
-    <label>Goods issue (material doc)<input id="sap-log-sd-gi" type="text" autocomplete="off"></label>
-    <label>Invoice<input id="sap-log-sd-inv" type="text" autocomplete="off"></label>
-    <label>Payment journal entry<input id="sap-log-sd-pay" type="text" autocomplete="off"></label>
-  </div>
-</section>
-
-<!-- ---------------- FI-AP ---------------- -->
-<section class="sec" id="sap-ap" data-group="ap">
-  <header class="sh"><p class="eyebrow">Paying a supplier · about 100 minutes</p><h2>Financial Accounting – Payables (FI-AP)</h2></header>
-  <p class="intro">You create three G/L accounts and a landlord vendor, move money into your own bank account, post a rent invoice, pay it, and see the result on the balance sheet. Apps are in <b class="ui">Financial Accounting → Accounts Payable</b>.</p>
-  <div class="row"><span class="meter" data-meter="ap"></span><button type="button" class="btn" data-toggle="ap">Expand all</button></div>
-  <div class="steps">
-
-<details class="st" id="sap-ap1"><summary><span class="no">1</span><span class="tt"><b>Create your bank account</b><small>Head of Accounting · Manage G/L Account Master Data</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li><b class="ui">Create</b>. G/L Account <span class="v">180<span class="n">###</span>5</span>, Chart of Accounts <span class="v">GL00</span>, Type <b class="ui">Balance Sheet Account</b>, Account Group <span class="v">01</span>, Short Text <span class="v">Bank <span class="n">###</span></span>, Long Text <span class="v">Bank Account <span class="n">###</span></span>.</li>
-<li>Company Code Data → <b class="ui">Create</b>. In <b class="ui">New Company Code Assignment</b> choose <span class="v">US00</span> (USD fills in). Tick <b class="ui">Only Balance in Local Currency</b>.</li>
-<li>Sort Key <span class="v">001</span>. Field Status Group <span class="v">ZGBS</span>, tick <b class="ui">Relevant to Cash Flow</b>. <b class="ui">Apply</b>, <b class="ui">Save</b>.</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-ap1"> Done with this step</label></div></details>
-
-<details class="st" id="sap-ap2"><summary><span class="no">2</span><span class="tt"><b>Create the reconciliation account</b><small>Head of Accounting · Manage G/L Account Master Data</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li><b class="ui">Create</b>. G/L Account <span class="v">330<span class="n">###</span>5</span>, <span class="v">GL00</span>, <b class="ui">Balance Sheet Account</b>, Account Group <span class="v">03</span>, Short Text <span class="v">Payables-Misc <span class="n">###</span></span>, Long Text <span class="v">Payables-Miscellaneous <span class="n">###</span></span>.</li>
-<li>Company Code Data → <b class="ui">Create</b> → <span class="v">US00</span>. Recon. Account for Account Type <b class="ui">K (Vendors)</b>. Sort Key <span class="v">001</span>. Field Status Group <span class="v">ZRAA</span>. <b class="ui">Apply</b>, <b class="ui">Save</b>.</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-ap2"> Done with this step</label></div></details>
-
-<details class="st" id="sap-ap3"><summary><span class="no">3</span><span class="tt"><b>Create the rent expense account</b><small>Head of Accounting · Manage G/L Account Master Data</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li><b class="ui">Create</b>. G/L Account <span class="v">631<span class="n">###</span>5</span>, <span class="v">GL00</span>, Type <b class="ui">Primary Cost or Revenue</b>, Account Group <span class="v">56</span>, Short and Long Text <span class="v">Rent Expenses <span class="n">###</span></span>.</li>
-<li>Company Code Data → <b class="ui">Create</b> → <span class="v">US00</span>. Tick <b class="ui">Posting Without Tax Allowed</b>. Sort Key <span class="v">001</span>. Field Status Group <span class="v">ZEXP</span>. <b class="ui">Apply</b>.</li>
-<li>Controlling Area section, row <b class="ui">NA00</b>: Cost Element Category <span class="v">01</span>. <b class="ui">Save</b>.</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-ap3"> Done with this step</label></div></details>
-
-<details class="st" id="sap-ap4"><summary><span class="no">4</span><span class="tt"><b>Create the landlord vendor</b><small>AP Accountant · Manage Business Partner Master Data</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li><b class="ui">Create → Organization</b>, BP role <b class="ui">FLVN00 | FI Vendor</b>. Title Company, Name 1 <span class="v">Cardinal Properties <span class="n">###</span></span>, Street <span class="v">Pioneer Trail</span>, City <span class="v">Eden Prairie</span>, Postal Code <span class="v">55347</span>, Country <span class="v">US</span>, Region <span class="v">MN</span>, Language <span class="v">EN</span>. Confirm.</li>
-<li>Search Term 1 <span class="v"><span class="n">###</span></span>. Roles → <b class="ui">></b> on FLVN00 → Company Codes → <b class="ui">Create</b>: <span class="v">US00</span>, Reconciliation Account <span class="v">330<span class="n">###</span>5</span>, Payment Terms <span class="v">0001</span>, tick <b class="ui">Check Double Invoice</b>.</li>
-<li><b class="ui">Apply</b>, <b class="ui">Apply</b>, <b class="ui">Save</b>. Write down the vendor number under the name.</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-ap4"> Done with this step</label></div></details>
-
-<details class="st" id="sap-ap5"><summary><span class="no">5</span><span class="tt"><b>Transfer 5,000 into your bank</b><small>Head of Accounting · Post General Journal Entries</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>Journal Entry Date <span class="v"><span class="d-today"></span></span>, Company Code <span class="v">US00</span>, Currency <span class="v">USD</span>, Period <span class="v"><span class="d-per"></span></span>, Reference <span class="v"><span class="n">###</span></span>, Header Text <span class="v">Transfer of Funds</span>.</li>
-<li>Line 1: <span class="v">US00</span> · <span class="v">180<span class="n">###</span>5</span> · Debit <span class="v">5000</span>. Line 2: <span class="v">US00</span> · <span class="v">1800000</span> · Credit <span class="v">5000</span>. Press Enter: balance 0.00.</li>
-<li><b class="ui">Simulate</b>, then <b class="ui">Post</b>. The entry view that opens shows your journal entry number (1000…).</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-ap5"> Done with this step</label></div></details>
-
-<details class="st" id="sap-ap6"><summary><span class="no">6</span><span class="tt"><b>Post the rent invoice</b><small>AP Accountant · Create Supplier Invoice</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>Company Code <span class="v">US00</span> (confirm the warning). Invoice Date <span class="v"><span class="d-today"></span></span>, Gross Invoice Amount <span class="v">1500</span>, Reference <span class="v"><span class="n">###</span> Cardinal 1</span>, Invoicing Party = your vendor number.</li>
-<li>G/L Account Items → <b class="ui">+</b>: Debit, G/L <span class="v">631<span class="n">###</span>5</span>, Amount <span class="v">1500</span>.</li>
-<li><b class="ui">Check</b>. An error asking for an account assignment is expected: open the line (>) and set Cost Center <span class="v">NAAD1000</span>. <b class="ui">Check</b> again.</li>
-<li><b class="ui">Post</b> (not Save, which only parks it). Answer No to creating another invoice. Write down the supplier invoice number (5105…).</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-ap6"> Done with this step</label></div></details>
-
-<details class="st" id="sap-ap7"><summary><span class="no">7</span><span class="tt"><b>Check the expense and the vendor</b><small>Display G/L Account Balances · Display Supplier Balances</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>G/L balances: Ledger <span class="v">0L</span>, <span class="v">US00</span>, G/L <span class="v">631<span class="n">###</span>5</span>, year <span class="v"><span class="d-year"></span></span>, Controlling Area <span class="v">NA00</span>, <b class="ui">Go</b>. Click this month's Debit: your 1,500 invoice.</li>
-<li>Supplier balances: your vendor, <span class="v">US00</span>, <span class="v"><span class="d-year"></span></span>, <b class="ui">Go</b>. Click this month's Credit: red ⊗ in Clearing means open (unpaid).</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-ap7"> Done with this step</label></div></details>
-
-<details class="st" id="sap-ap8"><summary><span class="no">8</span><span class="tt"><b>Pay the landlord</b><small>AP Accountant · Post Outgoing Payments</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li><span class="v">US00</span>, Posting and Journal Entry Date <span class="v"><span class="d-today"></span></span>, Reference <span class="v">Inv Cardinal <span class="n">###</span></span>, Period <span class="v"><span class="d-per"></span></span>, Journal Entry Type <span class="v">KZ</span>.</li>
-<li>G/L Account <span class="v">180<span class="n">###</span>5</span>, Amount <span class="v">1500</span> USD. Account Type <b class="ui">Supplier</b>, Account ID = your vendor.</li>
-<li><b class="ui">Show Items</b> → <b class="ui">Clear >></b> on the invoice → balance 0.00 → <b class="ui">Post</b>. Write down the payment number (1500…).</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-ap8"> Done with this step</label></div></details>
-
-<details class="st" id="sap-ap9"><summary><span class="no">9</span><span class="tt"><b>See the result</b><small>Display Supplier Balances · Balance Sheet/Income Statement</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>Supplier balances again: Debit 1,500 (payment, type KZ) and Credit 1,500 (invoice, now cleared). Balance 0.</li>
-<li>Balance Sheet/Income Statement: <span class="v">US00</span>, Statement Version <span class="v">G<span class="n">###</span></span>, <b class="ui">Go</b>. Expand Assets → 1 Current Assets → <span class="v">180<span class="n">###</span>5</span> shows <b class="ui">3,500</b>: 5,000 in, 1,500 rent out.</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-ap9"> Done with this step</label></div></details>
-
-  </div>
-  <div class="log" data-log="ap">
-    <h3>My FI-AP numbers · optional notepad, saved on this device only</h3>
-    <label>Vendor (Cardinal Properties)<input id="sap-log-ap-vendor" type="text" autocomplete="off"></label>
-    <label>Fund transfer<input id="sap-log-ap-tr" type="text" autocomplete="off"></label>
-    <label>Supplier invoice<input id="sap-log-ap-inv" type="text" autocomplete="off"></label>
-    <label>Payment<input id="sap-log-ap-pay" type="text" autocomplete="off"></label>
-  </div>
-</section>
-
-<!-- ---------------- FI-AR ---------------- -->
-<section class="sec" id="sap-ar" data-group="ar">
-  <header class="sh"><p class="eyebrow">Customers paying you · about 135 minutes</p><h2>Financial Accounting – Receivables (FI-AR)</h2></header>
-  <p class="intro">You post seven customer invoices, receive five payments, then fix three mistakes: cancel an invoice, move a payment to the right invoice, and reverse a wrong payment. Apps are in <b class="ui">Financial Accounting → Accounts Receivable</b>.</p>
-  <div class="tbl"><table>
-    <thead><tr><th>#</th><th>Customer</th><th>Text</th><th>Reference</th><th>Amount</th></tr></thead>
-    <tbody>
-      <tr><td>1</td><td>Motown Bikes</td><td>Inv: Bicycle Accessories</td><td><span class="v"><span class="n">###</span> Motown 1</span></td><td>5,000</td></tr>
-      <tr><td>2</td><td>Motown Bikes</td><td>Inv: First Aid Kits</td><td><span class="v"><span class="n">###</span> Motown 2</span></td><td>2,000</td></tr>
-      <tr><td>3</td><td>Philly Bikes</td><td>Inv: Men's Off Road Bikes</td><td><span class="v"><span class="n">###</span> Philly 1</span></td><td>3,500</td></tr>
-      <tr><td>4</td><td>Philly Bikes</td><td>Inv: Women's Off Road Bikes</td><td><span class="v"><span class="n">###</span> Philly 2</span></td><td>3,500</td></tr>
-      <tr><td>5</td><td>Big Apple Bikes</td><td>Inv: Professional Touring Bikes Red</td><td><span class="v"><span class="n">###</span> Apple 1</span></td><td>6,000</td></tr>
-      <tr><td>6</td><td>Peachtree Bikes</td><td>Inv: Helmet</td><td><span class="v"><span class="n">###</span> Peachtree 1</span></td><td>10,000</td></tr>
-      <tr><td>7</td><td>Windy City Bikes</td><td>Inv: Bike &amp; Accessories (pays by check)</td><td><span class="v"><span class="n">###</span> Windy 1</span></td><td>4,000</td></tr>
-    </tbody>
-  </table></div>
-  <div class="row"><span class="meter" data-meter="ar"></span><button type="button" class="btn" data-toggle="ar">Expand all</button></div>
-  <div class="steps">
-
-<details class="st" id="sap-ar1"><summary><span class="no">1</span><span class="tt"><b>Give Motown Bikes a 2% discount</b><small>AR Accountant · Manage Business Partner Master Data</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>Search <span class="v">Motown</span>, <b class="ui">Go</b>. About 1,000 copies appear, one per student.</li>
-<li><b class="ui">Adapt Filters</b> → General Information – Name → tick <b class="ui">Search Term 1</b> → OK. Enter <span class="v"><span class="n">###</span></span>, <b class="ui">Go</b>. One result: Motown Bikes, Detroit.</li>
-<li>Open it (>), check Search Term 1 is <span class="n">###</span>, click <b class="ui">Edit</b>. Roles → <b class="ui">></b> on FLCU00 → Company Codes → <b class="ui">></b> on US00.</li>
-<li>Finance: Payment Terms <span class="v">0002</span>. Automatic Payment Transactions: Payment Methods <span class="v">I</span>. <b class="ui">Apply</b>, <b class="ui">Apply</b>, <b class="ui">Save</b>.</li>
-</ol>
-<p class="note"><b>Customer numbers</b>Copies usually follow a pattern: Motown Bikes 132<span class="n">###</span>, Philly Bikes 127<span class="n">###</span>. Always confirm with the value help (Search Term <span class="n">###</span>) before using a number.</p>
-<label class="donebox"><input type="checkbox" id="sap-ck-ar1"> Done with this step</label></div></details>
-
-<details class="st" id="sap-ar2"><summary><span class="no">2</span><span class="tt"><b>Post the seven invoices</b><small>AR Accountant · Create Outgoing Invoices</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>Company Code <span class="v">US00</span> if asked. Customer: value help with Search term <span class="v"><span class="n">###</span></span> and the name.</li>
-<li>Invoice date <span class="v"><span class="d-today"></span></span>, Amount, Reference and Text from the table above.</li>
-<li>Item line: G/L acct <span class="v">4000000</span>, D/C Credit (H), same amount. Press <b class="ui">Enter</b> so the line gets a green ✓ and Bal. shows 0.00 with a green square.</li>
-<li><b class="ui">Simulate</b>, then <b class="ui">Post</b> once. Write down the document number (1800…). The screen clears for the next invoice.</li>
-<li>Invoice 7 (Windy City): before posting, Payment tab → Payment Method <span class="v">C</span> (check).</li>
-</ol>
-<p class="note warn"><b>Yellow "G/L account 1200000 flagged for deletion" or "relevant for tax"</b>Both are warnings in this training system. Press Enter once and post. Payment terms should read "14 Days 2 %, 30 Days net" on Motown, which proves step 1 worked.</p>
-<label class="donebox"><input type="checkbox" id="sap-ck-ar2"> Done with this step</label></div></details>
-
-<details class="st" id="sap-ar3"><summary><span class="no">3</span><span class="tt"><b>Check Motown's balance</b><small>AR Accountant · Display Customer Balances</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>Customer = your Motown, <span class="v">US00</span>, <span class="v"><span class="d-year"></span></span>, <b class="ui">Go</b>. Click this month's Debit (7,000).</li>
-<li>Exactly two lines (Motown 1 and Motown 2), both red: open. More than two means a duplicate was posted.</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-ar3"> Done with this step</label></div></details>
-
-<details class="st" id="sap-ar4"><summary><span class="no">4</span><span class="tt"><b>Post five incoming payments</b><small>AR Accountant · Post Incoming Payments</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>Each time: <span class="v">US00</span>, Posting and Journal Entry Date <span class="v"><span class="d-today"></span></span>, Period <span class="v"><span class="d-per"></span></span>, G/L Account <span class="v">1810000</span>, the Reference below, Account Type Customer + that customer.</li>
-<li><b class="ui">Show Items</b> → <b class="ui">Clear >></b> on the matching invoice → balance 0.00 → <b class="ui">Post</b>.</li>
-</ol>
-<div class="tbl"><table>
-  <thead><tr><th>Reference</th><th>Amount</th><th>Clear this invoice</th></tr></thead>
-  <tbody>
-    <tr><td><span class="v"><span class="n">###</span> Motown 1</span></td><td><b>4,900</b></td><td>Bicycle Accessories (SAP adds the 100 discount)</td></tr>
-    <tr><td><span class="v"><span class="n">###</span> Apple 1</span></td><td>6,000</td><td>Professional Touring Bikes Red</td></tr>
-    <tr><td><span class="v"><span class="n">###</span> Philly 1</span></td><td>3,500</td><td><b>Men's</b> Off Road Bikes · save this journal entry</td></tr>
-    <tr><td><span class="v"><span class="n">###</span> Peachtree 1</span></td><td>10,000</td><td>Helmet</td></tr>
-    <tr><td><span class="v"><span class="n">###</span> Windy 1</span></td><td>4,000</td><td>Bike &amp; Accessories · save this journal entry</td></tr>
-  </tbody>
-</table></div>
-<p class="note why"><b>Expected totals</b>All five customers together: Debit 34,000, Credit 28,500, still open 5,500 (Motown 2 + Philly 2).</p>
-<label class="donebox"><input type="checkbox" id="sap-ck-ar4"> Done with this step</label></div></details>
-
-<details class="st" id="sap-ar5"><summary><span class="no">5</span><span class="tt"><b>Scenario 1: cancel the Motown 2 invoice</b><small>Head of Accounting · Balance Sheet/Income Statement · Manage Journal Entries</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>Balance Sheet/Income Statement: <span class="v">US00</span>, Ledger <span class="v">0L</span>, Statement Version <span class="v">G<span class="n">###</span></span>, end periods <span class="v"><span class="d-per"></span></span>. <b class="ui">Go</b>, expand all. Note <b class="ui">Trade receivables</b>.</li>
-<li>Manage Journal Entries: <span class="v">US00</span>, <span class="v"><span class="d-year"></span></span>, your Motown 2 document number, its date. <b class="ui">Go</b>, tick it, <b class="ui">Reverse</b>, posting date = original date, <b class="ui">Reverse</b>.</li>
-<li>Run the balance sheet again: Trade receivables about 2,000 lower.</li>
-</ol>
-<p class="note"><b>The total is shared</b>Everyone posts to US00, so the big number moves with other students' work too. Look for your own change, not an exact figure.</p>
-<label class="donebox"><input type="checkbox" id="sap-ck-ar5"> Done with this step</label></div></details>
-
-<details class="st" id="sap-ar6"><summary><span class="no">6</span><span class="tt"><b>Scenario 2: move the Philly payment</b><small>Head of Accounting · Reset Cleared Items · Assign Open Items</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>Reset Cleared Items: Clearing Journal Entry = your Philly 1 payment, <span class="v">US00</span>, <span class="v"><span class="d-year"></span></span>, <b class="ui">Go</b> → <b class="ui">></b> → <b class="ui">Reset</b> (not Reset and Reverse).</li>
-<li>Assign Open Items: the list shows other students. Click <b class="ui">New Assignment</b> (or find your own Philly number) and open your customer.</li>
-<li>Debit: tick the <b class="ui">second</b> invoice (Philly 2, Women's). Credit: tick the 3,500 payment. <b class="ui">Create New Assignment</b> → <b class="ui">Confirm</b> → select the assigned items → <b class="ui">Clear</b>.</li>
-<li>Display Customer Balances: Philly 2 cleared, Philly 1 open.</li>
-</ol>
-<label class="donebox"><input type="checkbox" id="sap-ck-ar6"> Done with this step</label></div></details>
-
-<details class="st" id="sap-ar7"><summary><span class="no">7</span><span class="tt"><b>Scenario 3: reverse the Windy City payment</b><small>Head of Accounting · Reset Cleared Items</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ol>
-<li>Note Trade receivables on the balance sheet first.</li>
-<li>Reset Cleared Items: Clearing Journal Entry = your Windy 1 payment, <span class="v">US00</span>, <span class="v"><span class="d-year"></span></span>, <b class="ui">Go</b> → <b class="ui">></b> → <b class="ui">Reset and Reverse</b>.</li>
-<li>Reversal Reason <b class="ui">Reversal in current period</b>, posting date and period of the original payment. <b class="ui">Reverse</b>, OK.</li>
-<li>Windy's invoice is open again, and Trade receivables rise by about 4,000.</li>
-</ol>
-<p class="note ok"><b>End state</b>Open at the end: Philly 1 (3,500) and Windy 1 (4,000).</p>
-<label class="donebox"><input type="checkbox" id="sap-ck-ar7"> Done with this step</label></div></details>
-
-  </div>
-  <div class="log" data-log="ar">
-    <h3>My FI-AR numbers · optional notepad, saved on this device only</h3>
-    <label>Motown 2 invoice<input id="sap-log-ar-m2" type="text" autocomplete="off"></label>
-    <label>Philly 1 payment<input id="sap-log-ar-p1" type="text" autocomplete="off"></label>
-    <label>Windy 1 payment<input id="sap-log-ar-w1" type="text" autocomplete="off"></label>
-    <label>Motown reversal<input id="sap-log-ar-rev" type="text" autocomplete="off"></label>
-  </div>
-</section>
-
-<!-- ---------------- FIXES ---------------- -->
-<section class="sec" id="sap-fix">
-  <header class="sh"><p class="eyebrow">Troubleshooting</p><h2>When it goes wrong</h2></header>
-  <div class="fixes">
-    <article class="fix"><h3>Net value is 0 on the inquiry</h3><p class="sym">Error about missing condition PR00.</p><p>Valid From was left empty. Enter today's date, press Enter, and check Pricing Date in the item details.</p></article>
-    <article class="fix"><h3>My order isn't in the delivery list</h3><p class="sym">Only other students' orders appear.</p><p>Clear the Planned Creation Date filter, or type your sales order number in Sales Document.</p></article>
-    <article class="fix"><h3>Post GI won't go through</h3><p class="sym">Errors about storage location or picking quantity.</p><p>Set Storage Location FG00 on each item and Picking Quantity 5 and 2, Save, then Post GI.</p></article>
-    <article class="fix"><h3>Payment can't find the invoice</h3><p class="sym">Show Items finds nothing.</p><p>The invoice was saved (parked) or not posted. SD: Post it in Manage Billing Documents. FI-AP: post the parked document. Check the customer's sales area and US00 data too.</p></article>
-    <article class="fix"><h3>Can't find Order Probability</h3><p class="sym">You're on "Create Inquiry: Overview".</p><p>Tick both item rows and click the first icon above the item table to open Item Data, then use Sales A.</p></article>
-    <article class="fix"><h3>Post keeps "doing nothing"</h3><p class="sym">A field turns yellow.</p><p>A warning is waiting. Read the message bar, press Enter once, then click Post once. Check balances afterward for duplicates.</p></article>
-    <article class="fix"><h3>Not enough stock</h3><p class="sym">Delivery can't be fully confirmed.</p><p>Ask your instructor. They can post more stock (movement type 501, plant MI00, FG00).</p></article>
-    <article class="fix"><h3>Big totals don't match the book</h3><p class="sym">Trade receivables or balance sheet totals look off.</p><p>All students post to US00. Check that your own change moved the total by your amount.</p></article>
-  </div>
-</section>
-
-<!-- ---------------- CHALLENGES ---------------- -->
-<section class="sec" id="sap-ch">
-  <header class="sh"><p class="eyebrow">Optional · try without help first</p><h2>Challenges</h2></header>
-  <div class="steps">
-<details class="st" id="sap-ch1"><summary><span class="no">SD</span><span class="tt"><b>Alster Adventures, Hamburg</b><small>Same order-to-cash cycle in Germany</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ul>
-<li>Copy customer <span class="v">138000</span> (Alster Cycling), Name 1 <span class="v">Alster Adventures <span class="n">###</span></span>, Search Term <span class="v"><span class="n">###</span></span>, BP Grouping <span class="v">0001</span>.</li>
-<li>Sales org <span class="v">DN00</span>: divisions BI, AS (Accessories) and 00 (cross-division). Currency EUR, tax classification 1.</li>
-<li>Sales order directly (no inquiry), cross-division: 5 × <span class="v">ORMN1<span class="n">###</span></span>, 5 × <span class="v">ORWN1<span class="n">###</span></span> (FG00), 10 × <span class="v">OHMT1<span class="n">###</span></span> helmets (TG00, item category <span class="v">TANN</span>, free).</li>
-<li>Discounts K004 €50 per bike and RA00 3%. Ship from <span class="v">HH00</span>. Payment in <span class="v">DE00</span>, EUR, <b class="ui">27,703.20</b>.</li>
-</ul>
-<label class="donebox"><input type="checkbox" id="sap-ck-ch1"> Done with this step</label></div></details>
-<details class="st" id="sap-ch2"><summary><span class="no">AP</span><span class="tt"><b>Burgmeister Zubehör OHG</b><small>Same payables cycle in DE00</small></span><span class="chev" aria-hidden="true"></span></summary><div class="bd">
-<ul>
-<li>Accounts in DE00 (EUR): bank <span class="v">180<span class="n">###</span>6</span>, reconciliation <span class="v">330<span class="n">###</span>6</span>, expense <span class="v">631<span class="n">###</span>6</span> (Materials <span class="n">###</span>).</li>
-<li>Use the existing vendor Burgmeister Zubehör OHG. Invoice €3,000, reference <span class="v"><span class="n">###</span> Burgmeister</span>, cost center <span class="v">EUAD1000</span> in controlling area EU00.</li>
-<li>Pay from <span class="v">180<span class="n">###</span>6</span>, reference <span class="v">Burgmeister <span class="n">###</span></span>, then check the DE00 balance sheet.</li>
-</ul>
-<label class="donebox"><input type="checkbox" id="sap-ck-ch2"> Done with this step</label></div></details>
-  </div>
-</section>
-
-<div class="row"><span class="meter">Ticks and logged numbers are saved in this browser only.</span><button type="button" class="btn" id="sap-reset">Clear my ticks and numbers</button></div>
-
-</div></main>
-<footer><div class="wrap"><span>SAP step by step</span><span>Based on the Global Bike case studies v4.3 (SAP UCC Magdeburg)</span></div></footer>
-</div>
-
 </div>
 
 <script>
@@ -9603,84 +9010,6 @@ window.RVQuiz={
 
 </script>
 <script>
-(function(){
-  var ROOT=document.getElementById('v-sap');if(!ROOT)return;
-  var st={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-  function pad(n){return (n<10?'0':'')+n}
-  function fmt(d){return pad(d.getMonth()+1)+'/'+pad(d.getDate())+'/'+d.getFullYear()}
-
-  /* ---------- dates ---------- */
-  var lastDay='';
-  function dates(){
-    var now=new Date(),key=now.toDateString();if(key===lastDay)return;lastDay=key;
-    var later=new Date(now.getFullYear(),now.getMonth()+1,1);
-    later.setDate(Math.min(now.getDate(),new Date(later.getFullYear(),later.getMonth()+1,0).getDate()));
-    var D={'d-today':fmt(now),'d-month':fmt(later),'d-per':pad(now.getMonth()+1),'d-year':String(now.getFullYear())};
-    Object.keys(D).forEach(function(c){ROOT.querySelectorAll('.'+c).forEach(function(el){el.textContent=D[c]})});
-  }
-  dates();setInterval(dates,60000);
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)dates()});
-
-  /* ---------- student number ---------- */
-  var inp=document.getElementById('sap-num');
-  function applyNum(v){var t=/^\d{3}$/.test(v)?v:'###';ROOT.querySelectorAll('.n').forEach(function(el){el.textContent=t})}
-  var saved=st.get('rv-sap-num','');if(saved){inp.value=saved}
-  applyNum(inp.value);
-  inp.addEventListener('input',function(){inp.value=inp.value.replace(/\D/g,'').slice(0,3);applyNum(inp.value);st.set('rv-sap-num',inp.value)});
-
-  /* ---------- step ticks ---------- */
-  var done=st.get('rv-sap-done',{})||{};
-  var cards=[].slice.call(ROOT.querySelectorAll('details.st'));
-  function meters(){
-    ['sd','ap','ar'].forEach(function(g){var m=ROOT.querySelector('[data-meter="'+g+'"]');if(!m)return;
-      var cs=cards.filter(function(c){return c.dataset.group===g}),n=cs.filter(function(c){return done[c.id]}).length;
-      m.innerHTML='<b>'+n+'</b> of '+cs.length+' steps done'});
-  }
-  cards.forEach(function(c){
-    var sec=c.closest('[data-group]');if(sec)c.dataset.group=sec.dataset.group;
-    var cb=c.querySelector('.donebox input');
-    cb.checked=!!done[c.id];c.classList.toggle('done',cb.checked);
-    cb.addEventListener('change',function(){done[c.id]=cb.checked;if(!cb.checked)delete done[c.id];st.set('rv-sap-done',done);c.classList.toggle('done',cb.checked);meters()});
-  });
-  meters();
-
-  /* ---------- expand / collapse a case study ---------- */
-  ROOT.querySelectorAll('[data-toggle]').forEach(function(b){
-    b.addEventListener('click',function(){var g=b.dataset.toggle,cs=cards.filter(function(c){return c.dataset.group===g});
-      var open=!cs.every(function(c){return c.open});cs.forEach(function(c){c.open=open});sync(g)});
-  });
-  function sync(g){var b=ROOT.querySelector('[data-toggle="'+g+'"]');if(!b)return;var cs=cards.filter(function(c){return c.dataset.group===g});b.textContent=cs.length&&cs.every(function(c){return c.open})?'Collapse all':'Expand all'}
-  cards.forEach(function(c){c.addEventListener('toggle',function(){if(c.dataset.group)sync(c.dataset.group)})});
-
-  /* ---------- number log ---------- */
-  var log=st.get('rv-sap-log',{})||{};
-  var fields=[].slice.call(ROOT.querySelectorAll('.log input'));
-  fields.forEach(function(f){if(log[f.id])f.value=log[f.id];
-    f.addEventListener('input',function(){log[f.id]=f.value;if(!f.value)delete log[f.id];st.set('rv-sap-log',log)})});
-
-  /* ---------- reset (two-step, no dialogs) ---------- */
-  var rb=document.getElementById('sap-reset'),armed=null;
-  rb.addEventListener('click',function(){
-    if(!armed){rb.textContent='Click again to clear';armed=setTimeout(function(){armed=null;rb.textContent='Clear my ticks and numbers'},4000);return}
-    clearTimeout(armed);armed=null;done={};log={};st.set('rv-sap-done',done);st.set('rv-sap-log',log);
-    cards.forEach(function(c){c.querySelector('.donebox input').checked=false;c.classList.remove('done')});
-    fields.forEach(function(f){f.value=''});meters();rb.textContent='Cleared';
-    setTimeout(function(){rb.textContent='Clear my ticks and numbers'},2000);
-  });
-
-  /* ---------- sub-nav highlight ---------- */
-  var links=[].slice.call(ROOT.querySelectorAll('nav.sn a')),map={};
-  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
-      links.forEach(function(a){a.removeAttribute('aria-current')});var a=map[e.target.id];
-      if(a){a.setAttribute('aria-current','true');var bar=a.parentNode;bar.scrollLeft=a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2}})},{rootMargin:'-35% 0px -60% 0px'});
-    Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
-  }
-})();
-</script>
-
-<script>
 /* ---------- CFAS reviewer ---------- */
 (function(){
   var ROOT=document.getElementById('v-cfas');if(!ROOT)return;
@@ -10216,11 +9545,11 @@ window.RVQuiz={
 </script>
 <script>
 (function(){
-  var VIEWS=['home','reviewer','far','cfas','quiz','sap','library','gwa'];
-  var GROUP={reviewer:'study',far:'study',cfas:'study',sap:'activity'};
-  var ALIAS={study:function(){var v=st.get('rv-course','reviewer');return v==='cfas'?'cfas':v==='far'?'far':'reviewer'},activity:function(){return 'sap'}};
-  var NAMES={home:'Home',reviewer:'Fundamentals reviewer',far:'FAR reviewer',cfas:'CFAS reviewer',quiz:'Quiz',sap:'SAP guide',library:'Library',gwa:'GWA Calculator'};
-  var TITLES={home:'Reignviewer',reviewer:'Fundamentals Reviewer · Reignviewer',far:'FAR Reviewer · Reignviewer',cfas:'CFAS Reviewer · Reignviewer',quiz:'Quiz · Reignviewer',sap:'SAP Guide · Reignviewer',library:'Library · Reignviewer',gwa:'GWA Calculator · Reignviewer'};
+  var VIEWS=['home','reviewer','far','cfas','quiz','library','gwa'];
+  var GROUP={reviewer:'study',far:'study',cfas:'study'};
+  var ALIAS={study:function(){var v=st.get('rv-course','reviewer');return v==='cfas'?'cfas':v==='far'?'far':'reviewer'}};
+  var NAMES={home:'Home',reviewer:'Fundamentals reviewer',far:'FAR reviewer',cfas:'CFAS reviewer',quiz:'Quiz',library:'Library',gwa:'GWA Calculator'};
+  var TITLES={home:'Reignviewer',reviewer:'Fundamentals Reviewer · Reignviewer',far:'FAR Reviewer · Reignviewer',cfas:'CFAS Reviewer · Reignviewer',quiz:'Quiz · Reignviewer',library:'Library · Reignviewer',gwa:'GWA Calculator · Reignviewer'};
   var st={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
   var scrolls={}, current=null, Q;
   try{history.scrollRestoration='manual'}catch(e){}
@@ -10250,10 +9579,8 @@ window.RVQuiz={
     document.querySelectorAll('[data-view]').forEach(function(a){
       if(a.closest('.rv-tabs')){if(a.dataset.view===v||a.dataset.view===GROUP[v])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
     });
-    var tb=document.getElementById('rvToolsBtn');if(tb)tb.classList.toggle('cur',v==='gwa'||v==='sap');
     current=v;document.title=TITLES[v];
     if(GROUP[v]==='study'){st.set('rv-course',v);st.set('rv_lastcourse',v==='reviewer'?'fund':v)}
-    if(GROUP[v]==='activity')st.set('rv-act',v);
     if(v==='home')renderHome();
     if(!opts.keepScroll)window.scrollTo({top:scrolls[v]||0,behavior:'instant'});
     window.dispatchEvent(new Event('scroll'));
@@ -10633,17 +9960,5 @@ document.addEventListener('click',function(e){
   var qc=a.getAttribute('data-qc');
   setTimeout(function(){var b=document.querySelector('#qCourses [data-qc="'+qc+'"]');if(b)b.click()},0);
 });
-</script>
-<script>
-(function(){
-  var w=document.getElementById('rvTools'),b=document.getElementById('rvToolsBtn'),m=document.getElementById('rvToolsMenu');
-  if(!w||!b||!m)return;
-  function set(o){m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');w.classList.toggle('open',o)}
-  b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden);if(!m.hidden){var a=m.querySelector('a');if(a&&e.detail===0)a.focus()}});
-  m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
-  document.addEventListener('click',function(e){if(!m.hidden&&!w.contains(e.target))set(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
-  window.addEventListener('hashchange',function(){set(false)});
-})();
 </script>
 </body></html>
