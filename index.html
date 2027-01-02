@@ -1344,6 +1344,8 @@ html[data-theme="dark"] #v-gwa .g-card{border-top-color:var(--line)}
 .hm .nw .cp{grid-template-columns:minmax(0,1fr) 112px 96px 20px}
 .hm .na .cp{grid-template-columns:minmax(0,1fr) 112px 20px}
 .hm .cp .weak{text-align:left!important;padding-left:32px}
+/* always in the last column, even when a row has no weakest topic */
+.hm .row.cp .ar{grid-column:-2;grid-row:1}
 /* new student */
 .hm .two{display:grid;grid-template-columns:minmax(0,1fr) 464px;grid-template-rows:auto 1fr;gap:0 64px;align-items:start}
 .hm .try{grid-column:2;grid-row:1/3;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:24px}
@@ -8206,8 +8208,8 @@ const SHORTN={fund:"Fundamentals",far:"FAR",cfas:"CFAS"};
 const badge=(t,c=course)=>COURSES[c].topics[t][2];
 const label=(t,c=course)=>{const b=badge(t,c);return (b==="Final"?"":COURSES[c].unit+" "+b+": ")+COURSES[c].topics[t][0]};
 let sel=new Set((store.get(C().selKey,allT())||[]).filter(n=>C().topics[n]));
-function setCourse(k,quiet,initial){
-  if(!COURSES[k])return;course=k;if(!initial)store.set("rv_qcourse",k);sel=new Set((store.get(C().selKey,allT())||[]).filter(n=>C().topics[n]));
+function setCourse(k,quiet,temp){
+  if(!COURSES[k])return;course=k;if(!temp)store.set("rv_qcourse",k);sel=new Set((store.get(C().selKey,allT())||[]).filter(n=>C().topics[n]));
   $("qLede").textContent=C().lede;
   $("qCourses").querySelectorAll("[data-qc]").forEach(a=>{if(a.dataset.qc===k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(!quiet){show("setup")}renderTopics();
@@ -8327,7 +8329,7 @@ function start(pool,o){o=o||{};if(!pool.length)return;
   hideNotice();
   S={items:items.map(q=>({q,order:q.p?[0,1]:q.tf?(q.c[0]==="True"?[0,1]:[1,0]):shuffle(q.c.map((_,i)=>i)),pick:null,shown:false,flag:false,rec:false})),i:0,mode:m,t0:Date.now(),el:0,t1:Date.now(),limit:lim,course:pool[0].k,
     id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),rev:0,cnt:c,ts:[...new Set((o.keep&&lastPool||pool).map(x=>x.t))]};
-  if(course!==S.course)setCourse(S.course,true);
+  if(course!==S.course)setCourse(S.course,true,true);
   store.set("rv_lastcourse",S.course);
   $("qnav").open=S.mode==="exam"&&window.innerWidth>760;
   shownItem=null;show("quiz");renderQ();save();setTimer();
@@ -8338,7 +8340,7 @@ async function begin(pool,o){if(!pool.length)return false;
     const r=await ask("You have "+(S.course==="fund"?"a ":S.course==="far"?"an ":"a ")+qname()+" open",a+" of "+n+" answered. Starting a new quiz discards it."+(S.mode==="practice"&&a?" Mistakes you already made stay in your Mistake Notebook.":""),[["Go back to my open quiz","resume",true],["Discard it and start new","new"]]);
     if(r==="resume"){resume();return false}if(r!=="new")return false}
   start(pool,o);return true}
-function resume(){if(!isOpen())return;if(course!==S.course)setCourse(S.course,true);toQuiz();clockOn();shownItem=null;show("quiz");renderQ();setTimer()}
+function resume(){if(!isOpen())return;if(course!==S.course)setCourse(S.course,true,true);toQuiz();clockOn();shownItem=null;show("quiz");renderQ();setTimer()}
 function leave(){clockOff();save();show("setup");renderTopics()}
 async function discard(){const a=answeredN();
   if(await ask("Discard this "+qname()+"?",a+" of "+S.items.length+" answered. You can't get it back.",[["Keep it","keep",true],["Discard","drop"]])==="drop"){S=null;dropSession();setTimer();renderTopics();$("startBtn").focus({preventScroll:true})}}
@@ -8367,9 +8369,9 @@ function tick(){if(!isOpen()||!S.limit)return;const left=S.limit-(Date.now()-S.t
 function expire(boot){const looking=!boot&&inView()&&!$("quiz").hidden;
   if($("rvDlg").open)$("rvDlg").close();
   S.timedOut=S.timedOut||!S.saved;finish(!looking);
-  if(!looking){const nm=qname();if(boot||!$("quiz").hidden){setCourse(S.course,true);show("results")}
+  if(!looking){const nm=qname();if(boot||!$("quiz").hidden){setCourse(S.course,true,true);show("results")}
     notice("Time ran out. Your "+nm+" was submitted.",["See results",viewResults])}}
-function viewResults(){if(!S||!S.saved)return;if(course!==S.course)setCourse(S.course,true);show("results");toQuiz();seen()}
+function viewResults(){if(!S||!S.saved)return;if(course!==S.course)setCourse(S.course,true,true);show("results");toQuiz();seen()}
 function seen(){if(S&&S.saved){dropSession();hideNotice()}}
 function renderNav(){const g=$("qgrid");const n=S.items.length;let fl=0,an=0;
   g.innerHTML=S.items.map((it,i)=>{let c="qn";if(it.pick!==null){an++;c+=S.mode==="practice"?(it.pick===0?" ok":" no"):" ans"}if(it.flag){fl++;c+=" fl"}if(i===S.i)c+=" cur";
@@ -8475,7 +8477,7 @@ function finish(quiet){
   if(up)store.set(bk,best);
   $("retryMissed").disabled=!missed().length;
   $("revSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==="wrong"));
-  renderReview("wrong");if(!quiet){if(course!==S.course)setCourse(S.course,true);show("results")}renderTopics();
+  renderReview("wrong");if(!quiet){if(course!==S.course)setCourse(S.course,true,true);show("results")}renderTopics();
 }
 // Skipped practice items are not mistakes. Blank exam items are.
 const missed=()=>S.items.filter(x=>x.pick!==0&&(S.mode==="exam"||x.pick!==null));
@@ -8566,7 +8568,7 @@ window.RVQuiz={
   review:async function(){const d=window.RVQuiz.due(),cs=Object.keys(d).filter(c=>d[c].length);if(!cs.length)return;
     const c=cs.length>1?await ask("Which course?","A quiz covers one course at a time.",cs.map((c,i)=>[SHORTN[c]+", "+d[c].length+" due",c,!i]).concat([["Cancel",null]])):cs[0];
     if(d[c]&&await begin(d[c].map(k=>KEYMAP[k]),{mode:"practice",count:"all",limit:0}))toQuiz()},
-  setup:function(c){if(!isOpen()&&c&&c!==course)setCourse(c,true);show("setup");renderTopics();toQuiz()}
+  setup:function(c){if(!isOpen()&&c&&c!==course)setCourse(c,true,true);show("setup");renderTopics();toQuiz()}
 };
 
 })();
@@ -9402,7 +9404,7 @@ window.RVQuiz={
     if(on.length)h+='<section class="sec"><h2>Progress by course</h2><div class="'+(hasA?'':'na ')+(hasW?'':'nw')+'"><div class="heads cp" aria-hidden="true"><span>Course</span><span>Lessons done</span>'+(hasA?'<span>Accuracy</span>':'')+(hasW?'<span class="weak">Weakest topic</span>':'')+'</div><ul class="led">'+on.map(function(f){
       var a=ac[f.c];return '<li><a class="row cp" href="#course-'+f.c+'" data-view="course-'+f.c+'"><span class="t">'+CS[f.c].s+'</span><span class="f">'+f.done+' of '+f.total+'<span class="vh"> lessons</span></span>'+
         (hasA?'<span class="f">'+(a.pct?a.pct+'%<span class="vh"> correct</span>':'')+'</span>':'')+
-        (hasW?(a.weak?'<span class="weak"><span class="vh">Weakest: </span>'+esc(a.weak.title)+(a.weak.pct?', '+a.weak.pct+'%':'')+'</span>':'<span class="weak" hidden></span><span class="gap"></span>'):'')+AR+'</a></li>'}).join('')+'</ul></div></section>';
+        (hasW?(a.weak?'<span class="weak"><span class="vh">Weakest: </span>'+esc(a.weak.title)+(a.weak.pct?', '+a.weak.pct+'%':'')+'</span>':''):'')+AR+'</a></li>'}).join('')+'</ul></div></section>';
     $('hmRet').innerHTML=h+'<section class="sec"><h2>Grades</h2><ul class="led">'+gwaRow()+'</ul></section>';
   }
 
@@ -9413,8 +9415,8 @@ window.RVQuiz={
       '<main class="wrap"><h1>'+esc(info.name)+'</h1><p class="sub num">'+(f.done?f.done+' of '+f.total+' lessons done, ':plural(f.total,'lesson')+', ')+num(info.items)+' practice questions.</p>';
     function lesson(l,sub){var d=f.isDone(l.id);
       return '<a class="row" href="#'+l.id+'"><span class="no">'+l.no+'</span><span class="t">'+esc(l.title)+(sub?'<span class="m">'+esc(sub)+'</span>':'')+'</span><span class="ok">'+(d?'<span aria-hidden="true">✓ </span>Done':'<span class="vh">Not done</span>')+'</span>'+AR+'</a>'}
-    function quiz(t){var T=info.topics[t];
-      return '<button type="button" class="qz" data-quiz="'+c+':'+t+'" aria-label="Quiz this topic: '+esc(T.title)+', '+plural(T.items,'question')+'"><span>Quiz this topic</span><small>'+plural(T.items,'question')+'</small></button>'}
+    function quiz(t){var T=info.topics[t],n=(T.items>20?'20 of ':'')+plural(T.items,'question');
+      return '<button type="button" class="qz" data-quiz="'+c+':'+t+'" aria-label="Quiz this topic: '+esc(T.title)+', '+n+'"><span>Quiz this topic</span><small>'+n+'</small></button>'}
     C.lessons.forEach(function(l,i){
       if(l.term!==term){h+=(term?'</ul></section>':'')+'<section class="sec"><h2>'+l.term+'</h2><ul class="led">';term=l.term}
       if(i&&C.lessons[i-1].t===l.t)return;
@@ -9440,7 +9442,7 @@ window.RVQuiz={
   })();
   $('content').addEventListener('click',function(e){
     var z=e.target.closest('[data-quiz]'),a=e.target.closest('[data-act]');
-    if(z){var p=z.dataset.quiz.split(':');Q.topic(p[0],+p[1],'all')}
+    if(z){var p=z.dataset.quiz.split(':');Q.topic(p[0],+p[1],'20')}
     else if(a&&a.dataset.act==='resume')Q.resume();
     else if(a&&a.dataset.act==='review')Q.review();
     else if(a&&a.dataset.act==='setup')Q.setup(lastCourse());
